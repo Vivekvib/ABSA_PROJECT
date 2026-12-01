@@ -1,0 +1,118 @@
+\chapter{Motivation \& Problem Definition}\label{ch:problem}
+% VERIFY: statements about what other papers did or did not do come from your 53-paper table notes.
+% Open the paper before keeping them. Lines marked \fillin must be settled with your supervisor.
+
+\section{Motivation}
+
+A shop that reads thousands of reviews needs more than an overall score. It needs to know which parts of the service customers mention and whether they are pleased or upset about each one: shipping, refunds, payment, product quality, customer service, and so on. Reviews are free text, so this has to be extracted automatically. The aspect-level view is also useful for the rare aspects. An aspect such as Payment or Information is mentioned in only a small share of reviews, yet a complaint about it may point to a specific and fixable problem. A model that is accurate on average can still miss exactly these cases, and an overall accuracy figure would not show it.
+
+Transformer encoders are the standard tool for this kind of classification, so the choice of encoder and of training loss matters in practice. The dataset used in this work was introduced together with a comparison of several models, in which RoBERTa performed best \parencite{davoodi2026aspectbased}. That comparison did not include DeBERTa-v3, and we found no mention in it of special handling for rare aspects or of significance tests for differences between models. % VERIFY against the full paper
+DeBERTa-v3 has been applied to multi-aspect sentiment classification of Amazon reviews, but with cross-entropy loss only; focal loss is mentioned there only as a possible remedy for imbalance \parencite{moushi2026multiaspect}. % VERIFY against the full paper
+The effect of encoder choice together with loss choice on rare aspects in e-commerce reviews therefore remains open.
+
+Our own pilot study gives a first reason to look more closely. On a simplified version of the task, DeBERTa-v3 scored higher than RoBERTa in all four cross-validation folds, and the largest differences appeared on aspects where one sentiment class is rare (Chapter~\ref{ch:method}). These results come from one random seed and from a task that does not require detecting which aspects are present, so they motivate the research questions below. They do not answer them.
+
+\section{Problem Statement}
+
+Let a review be a piece of text $x$, and let there be $K$ fixed aspect categories. For every aspect $k$, the system must predict a presence label $y_k\in\{0,1\}$. For every aspect with $y_k=1$, it must also predict a polarity $s_k\in\{\text{positive},\text{negative}\}$. The polarity of an absent aspect is undefined. In the data currently used, $K=13$ (Packaging is excluded because its labels are corrupted; $K=14$ if it is recovered). The formal notation is given in Chapter~\ref{ch:prelim}.
+
+The problem addressed in this project is how the choice of encoder (RoBERTa, DeBERTa-v3 or a gated hybrid of the two) and of training loss (binary cross-entropy or focal loss) affects performance on this task, especially on the aspects with few training examples. The project also asks how much of any improvement comes from the method itself rather than from extra parameters, from ensembling, or from simple class weighting. This statement follows from the gap identified in Chapter~\ref{ch:lit}.
+
+\section{Scope of the Research}
+
+\textbf{In scope.}
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item English-language Trustpilot reviews of fashion shops from the dataset of \textcite{davoodi2026aspectbased}, with a fixed list of aspect categories and binary polarity.
+  \item Two pre-trained encoders, RoBERTa and DeBERTa-v3, in their base sizes, and a gated hybrid built from both.
+  \item Two training losses (binary cross-entropy and focal loss), the controls listed in Chapter~\ref{ch:intro}, and per-aspect evaluation with significance testing.
+  \item In Semester VII: the literature review, the research design and the pilot study on a simplified task. In Semester VIII: the full multi-label experiments.
+\end{itemize}
+
+\textbf{Out of scope.}
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item A neutral sentiment class, because the labelled data has none.
+  \item Extraction of the words that express an aspect or an opinion, and generative or large-language-model approaches as the main method.
+  \item Languages other than English, and product domains other than the ones in the data.
+  \item Synthetic data generation as a core method.
+\end{itemize}
+
+\textbf{Justification.} The boundaries keep the study small enough for two students working over two semesters on a single laptop GPU with 6~GB of memory, and keep every comparison controlled: the same data, the same splits, and one change at a time. The broad title leaves room to adjust the scope if some of the planned work cannot be finished. An expansion of the labelled data is under consideration to address the small size of the current dataset, but it depends on licence and labelling checks and has not been decided.
+
+\section{Objectives}
+
+
+The project has five objectives. Table~\ref{tab:objectives} gives their status at the end of Semester VII.
+
+\begin{table}[!htb]
+\caption{Objectives and their status at the end of Semester VII}\label{tab:objectives}
+{\singlespacing\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l p{7.2cm} p{4.2cm}@{}}
+\toprule
+ & Objective & Status \\
+\midrule
+O1 & Build and audit a labelled review dataset (13--14 aspects) with a human-verified test set. & Audit done, including the Packaging problem. Expansion and human-verified test set planned. \\
+O2 & Establish RoBERTa and DeBERTa-v3 baselines under identical settings. & Pilot on the simplified task done. Multi-label baselines planned. \\
+O3 & Test focal loss against cross-entropy and class-weighted cross-entropy on rare aspects. & Planned. \\
+O4 & Design and evaluate the gated hybrid against the single encoders and the ensemble controls. & Design defined. Evaluation planned. \\
+O5 & Evaluate rigorously and build a small demonstration. & Planned. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Research Questions}
+
+Each research question is linked to an objective and, where one exists, to a hypothesis (Table~\ref{tab:rq}).
+
+\begin{table}[!htb]
+\caption{Research questions, objectives and hypotheses}\label{tab:rq}
+{\singlespacing\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l p{7.3cm} l l@{}}
+\toprule
+ & Research question & Objective & Hypothesis \\
+\midrule
+RQ1 & Does DeBERTa-v3 perform better than RoBERTa, especially on rare aspects? & O2 & H1 \\
+RQ2 & Does focal loss help rare aspects without hurting common ones? & O3 & H2 \\
+RQ3 & Does the gated hybrid beat both single encoders and a plain ensemble? & O4 & H3 \\
+RQ4 & Is the hybrid with focal loss the best model overall? & O3, O4 & H4 \\
+RQ5 & How much of any gain comes from the method, and how much from extra parameters, ensembling or class weights? & O3, O4, O5 & --- \\
+RQ6 & Do the results hold under a change of time period, a change of company, and human-verified versus language-model-assisted labels? & O1, O5 & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Hypotheses and Operational Definitions}
+
+\subsection{Variables and definitions}\label{sec:hyp-defs}
+
+The independent variables are the encoder (RoBERTa, DeBERTa-v3, hybrid) and the loss (binary cross-entropy, focal). The dependent variables are measured on the final test set, which uses human-verified labels only.
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item \textbf{Primary metric:} macro-F1 on aspect presence, the unweighted mean over aspects of the F1 score of the presence label.
+  \item \textbf{Rare aspects:} the aspects with the fewest training positives. An aspect with fewer than about 30 human-verified test positives is flagged, because its scores are unreliable.
+  \item \textbf{Rare-aspect recall at fixed precision:} the recall of a rare aspect at a precision level that is chosen once on the validation set and then kept the same for all models. The level has not been chosen yet.
+  \item \textbf{Common aspects:} all aspects that are not rare.
+  \item \textbf{Comparison of two models:} several random seeds (3 to 5) and a paired bootstrap over the test reviews with 5{,}000 resamples. Each difference is reported with a 95\% interval. Per-aspect thresholds and all hyper-parameters are tuned on the validation set only, and the test set is frozen early.
+\end{itemize}
+
+\subsection{Hypotheses}
+
+The hypotheses were stated before the experiments, and negative results will be reported. Write $\Delta$ for the difference in macro-F1 between the two models being compared.
+
+\noindent\textbf{H1.} DeBERTa-v3 is at least as good as RoBERTa. \\
+\textbf{H$_0$1.} DeBERTa-v3 has a lower macro-F1 on aspect presence than RoBERTa ($\Delta<0$). \\
+\emph{Decision rule.} H1 is supported if the 95\% interval of $\Delta$ does not lie entirely below zero. We call DeBERTa-v3 better only if the interval lies entirely above zero. \\
+\emph{Status.} The pilot gives first supporting evidence on the simplified task with one seed. H1 is not yet tested on the full task.
+
+\medskip\noindent\textbf{H2.} Focal loss improves macro-F1 and rare-aspect recall without hurting the common aspects. \\
+\textbf{H$_0$2.} Focal loss does not improve macro-F1 or rare-aspect recall, or it lowers the macro-F1 of the common aspects. \\
+\emph{Decision rule.} For each encoder, compare focal loss with binary cross-entropy. H2 is supported if macro-F1 and rare-aspect recall both increase and the 95\% interval of the change in common-aspect macro-F1 does not lie entirely below zero. \\
+\emph{Status.} Untested.
+
+\medskip\noindent\textbf{H3.} The gated hybrid beats both single encoders and the probability ensemble of RoBERTa and DeBERTa-v3. \\
+\textbf{H$_0$3.} The hybrid's macro-F1 is not higher than that of the best of RoBERTa, DeBERTa-v3 and their ensemble. \\
+\emph{Decision rule.} The hybrid is compared with each of the three, and H3 is supported only if the 95\% interval of $\Delta$ lies entirely above zero in all three comparisons. The size-matched ensemble and the concatenation model are used to explain any gain (RQ5). \\
+\emph{Status.} Untested.
+
+\medskip\noindent\textbf{H4.} The hybrid with focal loss is the best model overall. \\
+\textbf{H$_0$4.} The hybrid with focal loss does not have a higher macro-F1 than every other model of the six core models. \\
+\emph{Decision rule.} As for H3, against each of the other five core models. \\
+\emph{Status.} Untested.

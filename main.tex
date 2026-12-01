@@ -1,0 +1,145 @@
+% =====================================================================
+% Dissertation: Aspect-Based Sentiment Analysis of E-Commerce Customer Reviews
+% Compile on Overleaf with XeLaTeX (Menu > Compiler > XeLaTeX). Biber runs automatically.
+% Anything printed in red inside [square brackets] is a \fillin{...} placeholder:
+% search the project for "\fillin" to find every one before submission.
+% !TEX program = xelatex
+% =====================================================================
+\documentclass[12pt,a4paper]{report}
+
+% ---------- Layout (margins taken from the college sample report) ----------
+\usepackage[a4paper,margin=3.8cm]{geometry}
+
+% ---------- Font: TeX Gyre Termes (free Times New Roman look-alike) ----------
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{microtype}
+
+% ---------- Language, quotes, APA 7 citations ----------
+\usepackage[american]{babel}
+\usepackage{csquotes}
+\usepackage[style=apa,backend=biber]{biblatex}
+\DeclareLanguageMapping{american}{american-apa}
+\addbibresource{references.bib}
+
+% ---------- Misc packages ----------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{ragged2e}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{chngcntr}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Your details (edit here once; used on every front page) ----------
+\newcommand{\ReportTitle}{Aspect-Based Sentiment Analysis of E-Commerce Customer Reviews}
+\newcommand{\StudentName}{Vivek Nishad}
+\newcommand{\RollNo}{23/49017}
+\newcommand{\SupervisorName}{\mbox{Prof.\ Hema Banati}}
+\newcommand{\DegreeName}{Bachelor of Science in Computer Science (Hons)}
+\newcommand{\SubmissionDate}{December 2026}
+\newcommand{\fillin}[1]{{\color{red}[#1]}}   % red placeholder, remove before submission
+\newcommand{\blankline}[1]{\rule[-0.4ex]{#1}{0.4pt}}
+
+% Set to true ONLY to preview all 53 references; keep false so the final list
+% contains just the papers you actually cite.
+\newif\ifallrefs
+\allrefsfalse
+\ifallrefs\nocite{*}\fi
+
+% ---------- Body text: APA-style (left aligned, 0.5 in indent), 1.5 spacing ----------
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\newcommand{\bodystyle}{\onehalfspacing\RaggedRight\setlength{\parindent}{1.27cm}}
+
+% ---------- Tables and figures: APA style (sequential numbers, bold label, italic title above) ----------
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\captionsetup[table]{labelsep=newline,justification=raggedright,singlelinecheck=false,labelfont=bf,textfont=it,position=above,skip=4pt}
+\captionsetup[figure]{labelsep=newline,justification=raggedright,singlelinecheck=false,labelfont=bf,textfont=it,position=below}
+
+% ---------- Headings ----------
+\titleformat{\chapter}[hang]{\normalfont\bfseries\Large}{\thechapter.}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\bfseries\itshape\normalsize}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\itshape\normalsize}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{4pt}
+
+% ---------- Table of contents ----------
+\renewcommand{\contentsname}{CONTENTS}
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\bfseries\Large}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+\setcounter{tocdepth}{3}
+
+% ---------- References as numbered chapter 7 ----------
+\setlength{\bibitemsep}{8pt}
+\setlength{\bibhang}{1.27cm}
+\setcounter{biburlnumpenalty}{7000}
+\setcounter{biburlucpenalty}{7000}
+\setcounter{biburllcpenalty}{7000}
+\emergencystretch=3em
+
+% ---------- Page style: number at bottom centre ----------
+\pagestyle{plain}
+
+% ---------- Code listings (Chapter 5.3) ----------
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, frame=single, columns=fullflexible, float=!htb, captionpos=b}
+
+% ---------- College letterhead used on two front pages ----------
+\newcommand{\bigletterhead}{%
+  \noindent\begin{minipage}[c]{3.2cm}\includegraphics[width=3cm]{figures/dsc_logo.png}\end{minipage}%
+  \begin{minipage}[c]{9.6cm}\raggedright
+    {\fontsize{26}{31}\selectfont DYAL SINGH COLLEGE\par}
+    \vspace{3pt}{\Large UNIVERSITY OF DELHI\par}
+  \end{minipage}\par}
+\newcommand{\deptletterhead}{%
+  \noindent\begin{minipage}[c]{3.2cm}\includegraphics[width=3cm]{figures/dsc_logo.png}\end{minipage}%
+  \begin{minipage}[c]{9cm}\raggedright
+    {\Large\bfseries Department of Computer Science}\\[2pt]
+    {\normalsize Dyal Singh College, New Delhi-110003}
+  \end{minipage}\par}
+
+\begin{document}
+
+% ======================= FRONT MATTER (single spacing) =======================
+\singlespacing
+\pagenumbering{roman}
+\input{frontmatter}
+
+% ======================= MAIN MATTER =======================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\bodystyle
+
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_motivation_problem}
+\input{chapters/ch3_notations_preliminaries}
+\input{chapters/ch4_literature_review}
+\input{chapters/ch5_methodology}
+\input{chapters/ch6_conclusion_future_work}
+
+% 7. References
+\chapter{References}
+{\singlespacing\RaggedRight
+\printbibliography[heading=none]}
+
+\input{chapters/ch8_appendix}
+
+\end{document}

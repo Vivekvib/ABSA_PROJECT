@@ -1,0 +1,130 @@
+\chapter{Notations and Preliminaries}\label{ch:prelim}
+% VERIFY: the DeBERTa and DeBERTa-v3 descriptions (Section 3.2.2) were checked against the two papers' text
+% (disentangled attention equation, enhanced mask decoder, replaced token detection, gradient-disentangled embedding sharing).
+% The loss formulas and the hybrid equations come from your project brief. Items marked "proposed" are design choices to confirm.
+
+This chapter fixes the notation and describes the building blocks of the study: the two encoders, the loss functions, the gated hybrid with its controls, and the evaluation metrics. Only the pilot formulation (Section~\ref{sec:prelim-task}), cross-entropy loss and the pilot metrics have been used so far. Everything else in this chapter is the planned design for Semester VIII.
+
+\section{Task and Notation}\label{sec:prelim-task}
+
+A review is a text $x$, built by joining its title and its body with a full stop. There are $K$ aspect categories, indexed by $k=1,\dots,K$ ($K=13$ at present; see Chapter~\ref{ch:problem}). For each aspect the labels are:
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item the presence label $y_k\in\{0,1\}$, equal to 1 if the review mentions aspect $k$;
+  \item the polarity label $s_k\in\{0,1\}$, equal to 1 for positive and 0 for negative. It is defined only when $y_k=1$.
+\end{itemize}
+The model outputs a presence probability $p_k$ and a polarity probability $q_k=P(s_k=1\mid x)$ for every aspect. Aspect $k$ is predicted present if $p_k\ge\tau_k$, where the threshold $\tau_k$ is tuned for each aspect on the validation set only. A polarity threshold, if one is used, is treated in the same way.
+
+\textbf{Pilot formulation (done).} In the pilot, the aspect name $a_k$ and the review $x$ are given to the model as a text pair, and the model predicts only the polarity $s_k$ of that aspect. The model is therefore told which aspect to judge and never has to decide whether it is present. The training data for the pilot contains only the pairs with $y_k=1$. This differs from the full task, in which the model must predict all $y_k$ and then the polarities of the present aspects, so the pilot results are not results for the full task.
+
+\section{Pre-trained Encoders}
+
+Both encoders are transformer encoders that read the whole review and return one vector per token. A sentence-level vector $h\in\mathbb{R}^{768}$ is derived from the last layer (768 is the hidden size of the base models). The pooling method will be fixed and documented in the final design. The two models use different tokenizers and vocabularies, so the same review is split into different tokens by each.
+
+\subsection{RoBERTa}
+
+RoBERTa has the same basic architecture as BERT \parencite{devlin2019bert}. It differs in how it is pre-trained: \textcite{liu2019roberta} re-examined the pre-training choices of BERT and changed them to improve the results. The base model, \texttt{roberta-base}, has about 125 million parameters (published figure). It is the baseline in the dataset paper \parencite{davoodi2026aspectbased}.
+
+\subsection{DeBERTa and DeBERTa-v3}
+
+DeBERTa is the main focus of this report. It improves on BERT and RoBERTa with two techniques \parencite{he2020deberta}.
+
+\textit{Disentangled attention.} Each token is represented by two vectors, one for its content and one for its relative position. The attention score between tokens $i$ and $j$ is the sum of three terms: content-to-content, content-to-position and position-to-content,
+\begin{equation}
+\tilde{A}_{i,j} = Q^{c}_{i}\,{K^{c}_{j}}^{\top} + Q^{c}_{i}\,{K^{r}_{\delta(i,j)}}^{\top} + K^{c}_{j}\,{Q^{r}_{\delta(j,i)}}^{\top},
+\label{eq:deberta-attn}
+\end{equation}
+where $Q^{c},K^{c}$ are projections of the content vectors, $Q^{r},K^{r}$ are projections of shared relative-position embeddings, and $\delta(i,j)$ is the relative distance from $i$ to $j$. The attention output is $\operatorname{softmax}\!\big(\tilde{A}/\sqrt{3d}\big)V^{c}$, where $d$ is the dimension of the projected vectors \parencite{he2020deberta}. In BERT, by contrast, position information is added to the input embedding, so content and position are mixed from the first layer.
+
+\textit{Enhanced mask decoder.} Absolute positions are not given at the input. They are added after the last transformer layer, just before the layer that predicts masked words during pre-training \parencite{he2020deberta}. For fine-tuning on a classification task such as ours, this decoder is not used.
+
+DeBERTa-v3 keeps the disentangled attention but changes the pre-training objective. Instead of masked language modelling, it uses replaced token detection, an ELECTRA-style objective in which a model learns to detect which tokens of a corrupted text have been replaced \parencite{he2021debertav3}. The authors also introduce gradient-disentangled embedding sharing, which lets the generator and the discriminator share token embeddings without the replaced-token loss pulling them in opposite directions \parencite{he2021debertav3}. The model used here is \texttt{microsoft/deberta-v3-base}. It has about 184 million parameters in total (published figure; the 86 million reported in the paper is the backbone, and the rest is a large embedding matrix for a vocabulary of 128{,}000 tokens).
+
+The authors report that DeBERTa-v3 performs better than comparable models on general language-understanding benchmarks \parencite{he2021debertav3}. Whether this carries over to e-commerce ABSA, and especially to rare aspects, is not known in advance. It is what hypothesis H1 tests.
+
+\section{Loss Functions}\label{sec:prelim-loss}
+
+\subsection{Binary cross-entropy}
+
+For a predicted probability $p$ and a binary label $y$, binary cross-entropy (BCE) is
+\begin{equation}
+\ell_{\mathrm{BCE}}(p,y) = -\big[\,y\log p + (1-y)\log(1-p)\,\big].
+\label{eq:bce}
+\end{equation}
+The presence loss is the mean over the $K$ aspects, $\mathcal{L}_{\mathrm{pres}}=\frac{1}{K}\sum_{k}\ell(p_k,y_k)$. The polarity loss counts only the aspects that are present:
+\begin{equation}
+\mathcal{L}_{\mathrm{pol}} = \frac{\sum_{k} y_k\,\ell(q_k,s_k)}{\max\!\big(1,\sum_k y_k\big)}.
+\label{eq:pol}
+\end{equation}
+The normalisation in Equation~\ref{eq:pol} is a proposed choice. In the pilot, the loss was standard cross-entropy on the single polarity label of each (aspect, review) pair.
+
+\subsection{Focal loss}
+
+Let $p_t=p$ if $y=1$ and $p_t=1-p$ otherwise. Focal loss is
+\begin{equation}
+\mathrm{FL}(p_t) = -\alpha_t\,(1-p_t)^{\gamma}\log p_t,
+\label{eq:focal}
+\end{equation}
+where $\gamma\ge 0$ is the focusing parameter and $\alpha_t$ is a class weight, equal to $\alpha$ for positive labels and $1-\alpha$ for negative ones \parencite{lin2017focal}. The factor $(1-p_t)^{\gamma}$ becomes small when the model is already confident and correct, so easy examples contribute little and training concentrates on the hard ones. Focal loss was proposed for object detection \parencite{lin2017focal}. A hard example is not necessarily a rare one, so it does not follow that focal loss helps rare aspects; this is what H2 tests.
+
+\subsection{Class-dependent weight (our proposal)}
+
+For each aspect $k$ we propose the weight
+\begin{equation}
+\alpha_k = \frac{(1-f_k)^{\beta}}{(1-f_k)^{\beta}+f_k^{\beta}},
+\label{eq:alpha}
+\end{equation}
+where $f_k$ is the share of training positives for that head: the share of training reviews that mention aspect $k$ for the presence head. The parameter $\beta\ge 0$ controls the strength. For $\beta=0$ we get $\alpha_k=\tfrac12$ for every aspect, and with $\gamma=0$ the focal loss is then $\tfrac12\,\ell_{\mathrm{BCE}}$, that is, BCE up to a constant factor. For $\beta=1$ we get $\alpha_k=1-f_k$. \textbf{This rule is our own proposal. It is not a published formula.} It will be compared with plain BCE and with class-weighted BCE.
+
+One property needs care. For a rare aspect, $f_k$ is small, so positives get a weight close to 1 and negatives get $1-\alpha_k$, close to 0. For example, with $f_k=0.02$ and $\beta=1$, positives are weighted $0.98$ and negatives $0.02$. The rule therefore also down-weights the negatives of rare aspects, which could produce false positives. This will be examined in the experiments.
+
+\subsection{Comparator, total loss and search}
+
+The class-weighted BCE comparator multiplies the positive term of Equation~\ref{eq:bce} by $w_k=(1-f_k)/f_k$, a common choice for imbalanced labels (the final choice is to be fixed). A more principled weighting based on the effective number of samples exists \parencite{cui2019classbalanced}; it is not part of the agreed design.
+
+The total loss is
+\begin{equation}
+\mathcal{L}=\mathcal{L}_{\mathrm{pres}}+\lambda\,\mathcal{L}_{\mathrm{pol}}.
+\label{eq:total}
+\end{equation}
+The search for focal loss tries $\gamma\in\{0,1,2\}$, $\beta\in\{0,0.5,1\}$ and $\lambda\in\{0.5,1,2\}$, which is 27 settings per model, and uses the validation set only. This is a compute risk on a 6~GB GPU, so a cloud GPU or a smaller grid may be needed. Plain BCE is trained separately as the baseline.
+
+\section{The Gated Hybrid and the Controls}
+
+In the hybrid, both encoders read the same review in parallel, each with its own tokenizer. Their sentence-level vectors $h_R$ (RoBERTa) and $h_D$ (DeBERTa-v3) are projected to a common size $d$ and combined by a learned gate:
+\begin{align}
+z_R &= W_R h_R + b_R, \qquad z_D = W_D h_D + b_D, \label{eq:proj}\\
+g &= \sigma\!\big(W_g\,[z_R;z_D] + b_g\big), \label{eq:gate}\\
+z &= g\odot z_R + (1-g)\odot z_D. \label{eq:fuse}
+\end{align}
+Here $[\cdot;\cdot]$ is concatenation, $\sigma$ is the sigmoid function, $\odot$ is element-wise multiplication, and $g\in(0,1)^d$. The size $d$ is not yet fixed. Fusion happens at the sentence level because the two tokenizers produce token sequences of different length that cannot be aligned. The fused vector $z$ feeds $K$ presence heads, $p_k=\sigma(w_k^{\top}z+b_k)$, and $K$ polarity heads, $q_k=\sigma(u_k^{\top}z+c_k)$. A learned gate for combining separate feature streams was used before in a multimodal setting, with image and text inputs \parencite{arevalo2017gated}. Here both streams are text encoders, and that paper did not test this case.
+
+The controls are chosen to explain any gain of the hybrid (RQ5):
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item \textbf{Probability ensemble:} separately trained RoBERTa and DeBERTa-v3 models, with the output probabilities averaged (a simple average is proposed).
+  \item \textbf{Concatenation fusion:} the same two encoders and heads, but with $z=[z_R;z_D]$ in place of the gate. This tests whether the gate itself matters.
+  \item \textbf{Size-matched ensemble:} two DeBERTa-v3 runs with different seeds, averaged. It has about $2\times184=368$ million parameters, close to the hybrid's about $125+184=309$ million (our arithmetic from the published figures), so it checks that a gain is not just a result of using more parameters.
+  \item \textbf{Class-weighted BCE:} the comparator above, a separate method and not the baseline.
+  \item \textbf{Cost:} parameter counts and latency for every model.
+\end{itemize}
+
+\section{Evaluation Metrics}\label{sec:prelim-metrics}
+
+\textbf{Presence.} For each aspect, count true positives (TP), false positives (FP) and false negatives (FN) over the test reviews. Precision is $P=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$, recall is $R=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$ and $F_1=2PR/(P+R)$. The primary metric is the macro-F1,
+\begin{equation}
+\text{macro-}F_1=\frac{1}{K}\sum_{k=1}^{K}F_{1,k},
+\label{eq:macro}
+\end{equation}
+the unweighted mean over aspects, so rare aspects count as much as common ones. Secondary metrics are per-aspect $F_1$, rare-aspect recall at fixed precision (Section~\ref{sec:hyp-defs}), exact match (the share of reviews whose whole presence vector is predicted correctly), and PR-AUC (the area under the precision--recall curve, averaged over aspects).
+
+\textbf{Polarity.} $F_1$ is computed on the aspects that are truly present. In the pilot, the metrics were accuracy, weighted $F_1$ and the area under the ROC curve (AUC), each averaged over the four folds and reported with the standard deviation across folds. Because many aspects are one-sided, every aspect is also compared with the \emph{majority-guess floor}, the accuracy obtained by always predicting the more frequent class.
+
+\textbf{Calibration.} A model is well calibrated if, among predictions made with confidence about $c$, a share of about $c$ is correct \parencite{guo2017calibration}. The expected calibration error (ECE) groups predictions into $M$ confidence bins $B_m$,
+\begin{equation}
+\mathrm{ECE}=\sum_{m=1}^{M}\frac{|B_m|}{n}\,\big|\operatorname{acc}(B_m)-\operatorname{conf}(B_m)\big|,
+\label{eq:ece}
+\end{equation}
+where $n$ is the number of predictions. The number of bins and the way of combining the aspects are still to be fixed. Focal loss has been studied as a way to improve calibration \parencite{mukhoti2020calibrating}, so calibration is measured, not assumed to improve.
+
+\textbf{Comparing models.} Each model is trained with several seeds (3 to 5). For two models, the same test reviews are resampled with replacement 5{,}000 times, and in every resample the difference $\Delta^{*}$ in macro-F1 is computed. The 2.5th and 97.5th percentiles of the 5{,}000 values of $\Delta^{*}$ give the 95\% interval used in the decision rules of Section~\ref{sec:hyp-defs}.
+
+\textbf{Cost.} The number of parameters is counted, and latency is the average time to process one review, reported together with the hardware and the batch size.

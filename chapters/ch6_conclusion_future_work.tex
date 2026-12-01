@@ -1,0 +1,136 @@
+\chapter{Conclusion \& Future work}\label{ch:conclusion}
+% VERIFY: Sections 6.4 to 6.7 are a PROPOSAL (the plan, gates, fallbacks and division of work). Confirm them with Prof. Banati and your partner.
+% The calendar is given in months of Semester VIII, not dates, because the college calendar is not known here (red note in 6.4).
+
+This chapter sums up what Semester VII has produced, says what the results do and do not show, and sets out the plan for Semester VIII. The plan includes decision points, the risks and a fallback order, the division of work between the two students, and the proposed chapters of the final dissertation.
+
+\section{Summary of the Work Done}
+
+The project studies aspect-based sentiment analysis of e-commerce reviews in a fixed-category form: for each review, decide which of 13 aspects are mentioned, and for each mentioned aspect decide whether the sentiment is positive or negative. It compares two pre-trained encoders, RoBERTa and DeBERTa-v3, and a gated hybrid of the two, with binary cross-entropy and focal loss, and with controls that separate the effect of the method from the effect of extra parameters or class weights. This report takes DeBERTa-v3 as its main model.
+
+In Semester VII the following was done.
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item \textbf{Literature.} 53 sources were collected and reviewed by theme, and the research gap was stated in narrow terms (Chapter~\ref{ch:lit}).
+  \item \textbf{Research design.} The problem, scope, five objectives, six research questions and four hypotheses with decision rules were written down before the main experiments (Chapter~\ref{ch:problem}), together with the notation, the loss functions, the hybrid and the evaluation plan (Chapter~\ref{ch:prelim}).
+  \item \textbf{Data audit.} The Packaging labels in our copy of the data were found to be constant and identical to Information, so Packaging was excluded and 13 aspects are used (Section~\ref{sec:dataset}).
+  \item \textbf{Pilot.} RoBERTa and DeBERTa-v3 were compared on a simplified version of the task, with grouped 4-fold cross-validation (Section~\ref{sec:results}).
+\end{itemize}
+
+\section{What the Results Show and Do Not Show}
+
+In the pilot, the aspect is given to the model, so it only decides the polarity. With one seed, DeBERTa-v3 reached an accuracy of $97.89\pm0.27$ and RoBERTa $96.02\pm0.54$, and DeBERTa-v3 was higher in all four folds. The difference was largest on aspects with rare negatives (for example, the negative recall on Pricing was 79.6\% against 49.0\%) and on the 274 reviews with mixed polarity (91.6\% against 83.7\%). The evaluation loss of RoBERTa ended above its minimum by a larger margin than that of DeBERTa-v3.
+
+These results are first evidence, not a conclusion. They come from a simplified task, one seed and the folds of a single run, with no separate validation set and no significance test. They say nothing about presence detection, focal loss or the hybrid. Table~\ref{tab:status} gives the status of each hypothesis.
+
+\begin{table}[!htb]
+\caption{Status of the hypotheses at the end of Semester VII}\label{tab:status}
+{\singlespacing\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l p{5.2cm} p{5.2cm}@{}}
+\toprule
+ & Claim & Status \\
+\midrule
+H1 & DeBERTa-v3 is at least as good as RoBERTa & First supporting evidence on the simplified task (one seed). Not tested on the full task. \\
+H2 & Focal loss helps rare aspects without hurting common ones & Untested. \\
+H3 & The gated hybrid beats both encoders and their ensemble & Untested. \\
+H4 & The hybrid with focal loss is the best model overall & Untested. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Limitations of the Present Work}
+
+The main limits are described in Section~\ref{sec:results} and in the section on limitations of Chapter~\ref{ch:method}. In short: the pilot is a simplified task with a single seed; the data are small and the rare aspects have few negative examples; the labels have not been checked by us apart from the Packaging audit; the number of aspects is 13, not 14; and the report is based on one dataset of five fashion shops. Several details of the final design are also still open: the polarity-loss normalisation, the pooling method, the rare-aspect precision level, the gate size and the number of calibration bins.
+
+\section{Plan for Semester VIII}
+
+The remaining work is divided into six work packages (Table~\ref{tab:plan}). Each maps to one or more of the objectives of Table~\ref{tab:objectives}. The packages are in order, but the writing runs alongside them.
+
+\begin{table}[!htb]
+\caption{Work packages for Semester VIII (proposed)}\label{tab:plan}
+{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l l p{5.9cm} p{2.7cm} l@{}}
+\toprule
+ & Time & Main tasks & Output & Objective \\
+\midrule
+WP1 & January & Resolve the Packaging problem (recover the labels or keep 13 aspects). Check the 15 reviews with no aspect. Decide on expanding the data, subject to the licence check. Build the multi-label table. Create grouped, label-stratified splits. Have the test set verified by humans, then freeze it. & Frozen test set, final splits & O1 \\
+WP2 & January-February & Train RoBERTa and DeBERTa-v3 on the full task (presence and polarity) with binary cross-entropy. Use 3 to 5 seeds. Tune thresholds on the validation set only. & Two baselines with per-aspect results & O2 \\
+WP3 & February & Run the focal-loss search on the validation set (27 settings, Section~\ref{sec:prelim-loss}). Train the class-weighted cross-entropy comparator. & Chosen focal settings, comparator & O3 \\
+WP4 & February-March & Build and train the gated hybrid. Build the controls: probability ensemble, concatenation, size-matched ensemble. & Four more models & O4 \\
+WP5 & March & Paired bootstrap, calibration, parameter counts and latency, error analysis, and tests across time and company if the data allow. Build a small demonstration. & Final tables, demo & O5 \\
+WP6 & March-April & Write the final dissertation, the joint comparison with the partner's report, the presentation and the video. Prepare for the viva. & Final documents & All \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} The six core models are the three encoders with the two losses. The run time of each model on the 6~GB GPU has not been measured for the full task, so the months are an estimate and will be revised after WP2.}
+\end{table}
+
+\section{Decision Points and Fallbacks}
+
+\textbf{Decision points.} The plan has four points at which the team stops and decides, so that a problem is found early.
+\begin{enumerate}[leftmargin=1.5cm,itemsep=3pt]
+  \item \textbf{End of WP1: is the data ready?} The test set is frozen only when the aspects, the splits and the human verification are final. If the expansion of the data is not possible (licence or labelling), the study goes on with the current data.
+  \item \textbf{End of WP2: does the full-task pipeline work?} The presence heads and the thresholds are checked on the validation set. If the two baselines cannot be trained with stable results, the pair-based formulation of the pilot is kept as the main task, and this is reported as a change of scope.
+  \item \textbf{End of WP3: what does focal loss do?} If focal loss does not beat binary cross-entropy on the validation set, this is a negative result and is reported. The comparison continues with the chosen settings, so that the $3\times2$ design stays complete.
+  \item \textbf{End of WP4: does the hybrid train and fit?} The hybrid holds two encoders at once, about 309 million parameters (published figures), and may not fit on a 6~GB GPU with the pilot settings. If it does not, the options are a smaller batch with gradient accumulation, a shorter maximum length, or freezing the lower layers of the encoders. The chosen option is applied to all models of the comparison where possible and is reported.
+\end{enumerate}
+
+\textbf{Fallback order.} If time runs short, the proposed order of reductions is: (1) fewer seeds, from 5 to 3; (2) the demonstration is made smaller; (3) the tests across time and company (RQ6) are shortened; (4) the concatenation control is dropped. The core $3\times2$ design is not reduced without the supervisor's agreement. 
+\section{Risks}
+
+Table~\ref{tab:risks} lists the main risks and what will be done about them.
+
+\begin{table}[!htb]
+\caption{Risks and mitigation}\label{tab:risks}
+{\singlespacing\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{4.2cm} p{8.4cm}@{}}
+\toprule
+Risk & Mitigation \\
+\midrule
+Rare aspects have too few examples for a reliable comparison & Flag aspects with fewer than about 30 human-verified test positives, report the intervals, and avoid strong claims for them. Consider expanding the data. \\
+Labels contain errors & Human verification of the test set. Report the audit. \\
+The expanded data cannot be used for licence reasons & Continue with the current data and state the limit. \\
+Compute and time limits (6~GB GPU) & Base-size models, fp16, small batches, a fixed run budget, and the fallback order above. \\
+The hybrid does not fit or does not train stably & The options at decision point 4. Report a negative result if the hybrid fails. \\
+Results do not support the hypotheses & The hypotheses and decision rules are written in advance, and negative results are reported. \\
+Gains come from extra parameters or class weights, not from the method & The size-matched ensemble, the concatenation model and class-weighted cross-entropy are included as controls. \\
+Overlap between the two reports & Agree with the supervisor on how shared material is written and cited, and check both reports with the plagiarism software. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Division of Work}
+
+The two students share the data, the splits and the settings so that the comparison is fair. This report takes DeBERTa-v3 as its main model, and the partner's report takes RoBERTa. The joint comparison of the two sets of results is written together at the end (Section~\ref{sec:results}). 
+\section{Proposed Chapters of the Final Dissertation}
+
+DU asks for a tentative chapterisation. Table~\ref{tab:chapters} keeps the eight-part structure of this report, so that the numbering stays the same and the Semester VII text can be reused. The new work is added mainly to Chapter~\ref{ch:method}, in line with the college sample, where results are part of the methodology chapter.
+
+\begin{table}[!htb]
+\caption{Proposed chapters of the final dissertation}\label{tab:chapters}
+{\singlespacing\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l p{3.3cm} p{7.2cm}@{}}
+\toprule
+ & Chapter & Content in the final version \\
+\midrule
+1 & Introduction & As now, updated with the final results and contributions. \\
+2 & Motivation and Problem Definition & As now, with the final objectives, research questions and hypotheses. \\
+3 & Notations and Preliminaries & As now, with the open design choices fixed (pooling, gate size, polarity loss, calibration bins). \\
+4 & Literature Review & As now, with the completed search record and the papers still to be added. \\
+5 & Methodology & Dataset after the audit, the final splits, tools and code, and the results of all experiments: pilot, baselines, focal loss, hybrid, controls, bootstrap, calibration and cost. The joint comparison with the partner's report. Limitations, ethics and practical points. \\
+6 & Conclusion and Future Work & Answers to the research questions, the status of each hypothesis, limitations, and future directions. \\
+7 & References & Only the sources cited. \\
+8 & Appendix & Fold tables, per-aspect tables, commands to reproduce the runs, and settings of every model. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Expected Contributions and Future Directions}
+
+If the plan is completed, the study will give a controlled comparison of RoBERTa, DeBERTa-v3 and a gated hybrid, with two losses and four controls, on the rare aspects of a small e-commerce review dataset, reported with per-aspect results, repeated seeds, a paired bootstrap and calibration. The result may be negative for some or all of the hypotheses, and that would also be a useful finding. The study does not claim that focal loss or ensembles are new (Chapter~\ref{ch:lit}).
+
+Beyond this project, the following directions are open: a neutral sentiment class, which needs new labels; extraction of the words that express an aspect; larger encoders or large language models; other languages and product domains; and fusion at token level, which would need the two tokenizers to be aligned.
+
+\section{Conclusion}
+
+The Semester VII work has given a clear problem, a documented design, an audited dataset and first evidence from a pilot. In the pilot, DeBERTa-v3 was more accurate than RoBERTa in every fold, mostly on rare negatives and mixed-polarity reviews, on a simplified task and with a single seed. Whether this holds for the full task, and whether focal loss and the gated hybrid add anything, will be decided by the experiments of Semester VIII, with decision rules that were written before they were run.

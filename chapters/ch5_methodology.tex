@@ -1,0 +1,335 @@
+\chapter{Methodology}\label{ch:method}
+% VERIFY: every number in this chapter was recomputed from your Stage 1 files (results.json, predictions.csv, per_aspect_report.csv).
+% Items in red [ ] need your input. Nothing here claims a result for the full task: only the pilot has been run.
+
+This chapter describes the data, the tools and the code, and reports what has actually been run so far, which is a pilot study on a simplified version of the task (Section~\ref{sec:prelim-task}). It ends with the limitations and the ethical points. The full multi-label experiments (presence detection, focal loss, the gated hybrid, several seeds and the bootstrap) are not run yet. They are described as the plan in Chapters~\ref{ch:prelim} and~\ref{ch:conclusion}, and nothing in this chapter should be read as a result for them.
+
+\textbf{Research pathway.} This project follows Research Pathway~A (empirical research), chosen with the supervisor, Prof.\ Hema Banati, because it answers its research questions by measuring models on labelled data. The five points of the pathway are covered as follows.
+
+\textit{(a) Universe.} The universe is customer reviews of online shops written in free text. 
+
+\textit{(b) Area of study.} The study covers Trustpilot reviews of five fashion shops, so the results apply to this area and not to all e-commerce.
+
+\textit{(c) Sampling.} We did not draw a new sample. We use the labelled dataset of \textcite{davoodi2026aspectbased}, in which 2{,}782 reviews were usable. All of them are used, so there is no sampling error from our side. The small size, and the very small number of examples for rare aspects, is a limitation (Section~\ref{sec:dataset}). Reviews are split into folds by review, so that no review appears in both training and test data.
+
+\textit{(d) Tools and techniques.} Data collection is secondary, from the published dataset. Analysis uses pre-trained encoders (RoBERTa, DeBERTa-v3 and a gated hybrid) fine-tuned with two loss functions, evaluated by accuracy, per-aspect results and cross-validation, with a paired bootstrap planned for the full study.
+
+\textit{(e) Software, data accuracy and outliers.} The software is Python 3.11.15 with PyTorch 2.15.0+cu132 (CUDA 13.2) and Hugging Face Transformers 5.23.0. The labels were assigned by two human annotators \parencite{davoodi2026aspectbased}. Our audit found that the Packaging column in our copy was corrupted, so Packaging was excluded (Section~\ref{sec:dataset}). No review or aspect was removed as an outlier. Rare aspects are kept on purpose, since they are the object of study, and reviews longer than the maximum input length of 256 tokens are truncated.
+
+\section{Dataset Used}\label{sec:dataset}
+
+\subsection{Source and size}
+
+The data is the Trustpilot review dataset of \textcite{davoodi2026aspectbased}. It holds 3{,}500 rows from five fashion shops, of which 2{,}782 reviews are usable (the figure given in Chapter~\ref{ch:intro}). Each review is labelled with a presence value for up to 14 aspect categories and, where an aspect is present, a binary polarity (positive or negative). Section~\ref{sec:prelim-task} defines the labels.
+
+\subsection{Audit and the Packaging problem}
+
+Before training, the label file was checked. All 97 Packaging entries are the value 0.0, and they are identical to the entries of the Information aspect. A label column that is constant and equal to another column carries no information of its own, so we treat it as corrupted in the copy of the data used here. Packaging is therefore excluded, which leaves $K=13$ aspects. This is an observation about our copy of the data, not about the original dataset.
+
+\subsection{Pair file used in the pilot}
+
+For the pilot, every present aspect of a review is turned into one (aspect, review) pair with the polarity as the label. This gives \texttt{pairs.csv}, with 6{,}175 pairs from 2{,}767 reviews, of which 61.6\% are positive. The remaining 15 usable reviews have no labelled aspect and so produce no pair. Table~\ref{tab:dataset} gives the pairs per aspect. The aspects are very uneven: Shipping has 1{,}515 pairs and Payment has 57. Product availability has only 20 negative pairs out of 238, and Pricing has 49 out of 465. These rare negatives are the cases the study is mainly about.
+
+\begin{table}[!htb]
+\caption{Pairs per aspect in the pilot data (13 aspects)}\label{tab:dataset}
+{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Aspect & Pairs & Positive (\%) & Negative pairs \\
+\midrule
+Shipping & 1515 & 57.6 & 642 \\
+Trust & 1181 & 63.0 & 437 \\
+Item quality & 745 & 84.3 & 117 \\
+Customer service & 649 & 47.5 & 341 \\
+Pricing & 465 & 89.5 & 49 \\
+Product features & 316 & 55.4 & 141 \\
+Refund process & 278 & 32.4 & 188 \\
+Product availability & 238 & 91.6 & 20 \\
+App experience & 221 & 76.9 & 51 \\
+Delivered product status & 212 & 17.5 & 175 \\
+Return process & 201 & 57.2 & 86 \\
+Information & 97 & 15.5 & 82 \\
+Payment & 57 & 29.8 & 40 \\
+\midrule
+Total & 6175 & 61.6 & 2369 \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} Computed from \texttt{per\_aspect\_report.csv}. Pairs are (aspect, review) combinations in which the aspect is present. The number of negative pairs is rounded from the positive share.}
+\end{table}
+
+The text of a review is its title and body joined with a full stop. The aspect name is the label with underscores replaced by spaces (for example, ``customer service'').
+
+\subsection{Splits}
+
+The pilot uses 4-fold cross-validation. The split is stratified on the polarity label and grouped by review, so that all pairs of one review are in the same fold. Grouping is needed because pairs from the same review share their text. If they were split across folds, the model would see the review in training and again in testing. Each fold has about 685--695 reviews and 1{,}543--1{,}546 pairs. The seed is 42. The same folds are used for RoBERTa and DeBERTa-v3, so the two models are compared on the same test pairs. In the full study, a separate validation set will be used for tuning and a frozen human-verified test set for the final results (Chapter~\ref{ch:conclusion}).
+
+\section{Software and Tools}
+
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item \textbf{Python and PyTorch:} Python 3.11.15 with PyTorch
+    2.15.0+cu132 (CUDA 13.2) on the local laptop environment, and PyTorch
+    2.14.1+cu130 (CUDA 13.0) on Google Colab. Training used 16-bit mixed
+    precision (fp16), enabled through \texttt{TrainingArguments(fp16=True)}.
+  \item \textbf{Hugging Face Transformers:} version 5.23.0 on the local
+    laptop environment and version 5.22.1 on Google Colab, supplying the
+    pre-trained models \texttt{roberta-base} and
+    \texttt{microsoft/deberta-v3-base}, their tokenizers, and the
+    \texttt{Trainer} class used for training and evaluation.
+  \item \textbf{scikit-learn:} version 1.9.1 on the local laptop environment
+    and version 1.6.1 on Google Colab, used for grouped, stratified
+    cross-validation (\texttt{StratifiedGroupKFold}) and for accuracy,
+    weighted F1 and AUC.
+  \item \textbf{pandas and NumPy:} used for data handling, the per-aspect
+    results table and analysis of predictions.
+  \item \textbf{Local hardware:} all local runs were performed on a laptop
+    (\texttt{LAPTOP-VA04AMS1}) with a 13th-generation Intel Core
+    i5-13450HX processor (2.40\,GHz), 16\,GB RAM and an
+    NVIDIA GeForce RTX 3050 Laptop GPU with 6\,GB GDDR6 memory
+    (CUDA compute capability 8.6). The system ran Windows 11 Home
+    (version 25H2) with NVIDIA driver 621.24 and CUDA runtime 13.5.
+  \item \textbf{Reporting:} \LaTeX{} and Overleaf, with APA~7 style through
+    \texttt{biblatex-apa}.
+\end{itemize}
+
+\section{Code}
+
+\subsection{Code Files}
+
+Table~\ref{tab:files} lists the files of the pilot. The same script was used for both models. Only the \texttt{--model} argument differs, as the saved arguments in the two result files show. The script is named \texttt{train\_roberta.py} because it was first written for RoBERTa.
+
+\begin{table}[!htb]
+\caption{Files of the Stage 1 pilot}\label{tab:files}
+{\singlespacing\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l p{8.6cm}@{}}
+\toprule
+File & Purpose \\
+\midrule
+\texttt{train\_roberta.py} & Trains and evaluates one model with grouped 4-fold cross-validation and writes the results and predictions. \\
+\texttt{pairs.csv} & The 6{,}175 (aspect, review) pairs, with the columns \texttt{review\_id}, \texttt{row\_id}, \texttt{aspect}, \texttt{text} and \texttt{label}. \\
+\texttt{results.json} & For each model: the arguments used, the metrics and per-epoch evaluation curve of each fold, and the mean and standard deviation over folds. \\
+\texttt{predictions.csv} & For each model: one row per test pair with the true label, the probability of the positive class, the prediction and the fold. \\
+\texttt{per\_aspect\_report.csv} & Accuracy, F1 and recall of the negative class for each aspect and each model. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The mixed-polarity analysis in Section~\ref{sec:mixed} and the evaluation-loss figure were computed from \texttt{predictions.csv} and \texttt{results.json}. No model was re-run for them. 
+\subsection{Code Snippets}
+
+The following excerpts are copied from the pilot script. Listing~\ref{lst:split} shows the leakage-safe split. Each fold is a different train and test partition, and \texttt{groups} keeps the pairs of one review together.
+
+\begin{lstlisting}[caption={Grouped and stratified folds (from train\_roberta.py)},label={lst:split}]
+splitter = StratifiedGroupKFold(n_splits=args.folds, shuffle=True,
+                                random_state=args.seed)
+for fold, (tr, va) in enumerate(
+        splitter.split(df, df["label"], groups=df["review_id"])):
+    set_seed(args.seed)
+    train_part, val_part = df.iloc[tr], df.iloc[va]
+\end{lstlisting}
+
+Listing~\ref{lst:encode} shows how a pair is given to the model. The aspect name and the review are the first and second text of a sentence pair, so the tokenizer joins them with the model's separator token.
+
+\begin{lstlisting}[caption={Encoding the (aspect, review) pair},label={lst:encode}]
+def encode(part):
+    return tok(part["aspect_text"].tolist(), part["text"].tolist(),
+               truncation=True, max_length=args.max_len)
+\end{lstlisting}
+
+Listing~\ref{lst:model} shows the model, which is a pre-trained encoder with a two-class classification head, and the warm-up setting. The call \texttt{model.float()} is there because some checkpoints are loaded in half precision, while mixed-precision training needs full-precision weights.
+
+\begin{lstlisting}[caption={Model loading and warm-up},label={lst:model}]
+model = AutoModelForSequenceClassification.from_pretrained(
+            args.model, num_labels=2, **kwargs)
+model = model.float()
+steps_per_epoch = math.ceil(len(train_ds) / (args.batch_size * n_gpu))
+warmup_steps = int(args.warmup * steps_per_epoch * args.epochs)
+\end{lstlisting}
+
+Listing~\ref{lst:metrics} shows the metrics computed at the end of each epoch.
+
+\begin{lstlisting}[caption={Metrics computed at each evaluation},label={lst:metrics}]
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    probs = torch.softmax(torch.tensor(logits), dim=-1).numpy()[:, 1]
+    preds = np.argmax(logits, axis=-1)
+    return {"accuracy": accuracy_score(labels, preds),
+            "f1_weighted": f1_score(labels, preds, average="weighted"),
+            "auc": roc_auc_score(labels, probs)}
+\end{lstlisting}
+
+Table~\ref{tab:settings} lists the settings. They are the same for both models.
+
+\begin{table}[!htb]
+\caption{Settings of the pilot runs (identical for both models)}\label{tab:settings}
+{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Setting & Value \\
+\midrule
+Task & Polarity of a given aspect (positive or negative) \\
+Input & (aspect name, review text) as a sentence pair \\
+Folds & 4, stratified, grouped by review \\
+Seed & 42 (one seed only) \\
+Learning rate & $2\times10^{-5}$ \\
+Epochs & 5 \\
+Batch size (train / evaluation) & 8 / 16 \\
+Maximum length & 256 tokens \\
+Warm-up & 6\% of the training steps (173 steps) \\
+Precision & fp16 mixed precision \\
+Loss & Cross-entropy (the \texttt{Trainer} default for two classes) \\
+Reported metrics & Values after the last epoch (no early stopping, no model saved) \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} The warm-up value is $\lfloor 0.06\times579\times5\rfloor$, where 579 is the number of steps per epoch seen in the saved curves. The optimiser and the learning-rate schedule are not set in the script, so the \texttt{Trainer} defaults apply.}
+\end{table}
+
+\section{Results and Observations}\label{sec:results}
+
+\textbf{Preliminary.} All results below are for the simplified pilot task, with the aspect given, one seed and cross-validation folds. They are not results for the full task and not a test of the hypotheses of Chapter~\ref{ch:problem}.
+
+\subsection{Overall results}
+
+Table~\ref{tab:folds} gives the results for each fold. DeBERTa-v3 has a higher accuracy than RoBERTa in all four folds, by 1.10 to 2.79 percentage points. Over the folds, the accuracy is $96.02\pm0.54$ for RoBERTa and $97.89\pm0.27$ for DeBERTa-v3. As a reference, always predicting the majority polarity of each aspect would give 67.4\% on this data (our calculation from the per-aspect majority shares), so both models are far above this simple baseline. In terms of pairs, DeBERTa-v3 classifies 116 more of the 6{,}175 pairs correctly. Weighted F1 is almost the same as accuracy for both models (96.01 and 97.89), so it adds little here.
+
+\begin{table}[!htb]
+\caption{Pilot results by fold}\label{tab:folds}
+{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+ & \multicolumn{3}{c}{Accuracy (\%)} & \multicolumn{2}{c}{AUC} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Fold & RoBERTa & DeBERTa-v3 & Difference & RoBERTa & DeBERTa-v3 \\
+\midrule
+1 & 96.57 & 97.67 & +1.10 & 0.9942 & 0.9972 \\
+2 & 95.72 & 97.60 & +1.88 & 0.9897 & 0.9946 \\
+3 & 96.51 & 98.25 & +1.75 & 0.9934 & 0.9981 \\
+4 & 95.27 & 98.06 & +2.79 & 0.9863 & 0.9950 \\
+\midrule
+Mean $\pm$ SD & $96.02\pm0.54$ & $97.89\pm0.27$ & 1.87 & $0.9909\pm0.0032$ & $0.9962\pm0.0014$ \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} Values after the last epoch. SD is the population standard deviation over the 4 folds (the value stored in \texttt{results.json}); the sample standard deviation would be about 15\% larger. The SD is over folds with a single seed, so it does not measure the variation between seeds.}
+\end{table}
+
+\subsection{Results by aspect}
+
+Table~\ref{tab:aspect} breaks the accuracy down by aspect. DeBERTa-v3 is at least as accurate as RoBERTa on every aspect, with equal scores only for Payment. The largest differences are on Product features (5.1 points), Pricing (3.9), Information (3.1), Product availability (2.9) and Item quality (2.8). The smallest are on Return process (0.5) and Delivered product status (0.9).
+
+The recall of the negative class shows the pattern most clearly. On Pricing, RoBERTa finds 49.0\% of the negative pairs and DeBERTa-v3 finds 79.6\%. On Product availability the figures are 55.0\% and 85.0\%, and on Item quality 76.1\% and 93.2\%. These are all aspects in which most pairs are positive. On the aspects whose negative class is common, such as Shipping and Trust, both models are above 97\% and the gap is small. This is consistent with the idea that DeBERTa-v3 is better at rare negatives, which is the focus of H1. It does not prove it. The negative counts are small (for example 49 for Pricing and 20 for Product availability), the data is one seed, and the aspect is given to the model. Payment reaches 100\% with both models, but it has only 57 pairs, so this number should not be given any weight.
+
+\begin{table}[!htb]
+\caption{Pilot accuracy and negative recall by aspect}\label{tab:aspect}
+{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Accuracy (\%)} & \multicolumn{2}{c}{Negative recall (\%)} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Aspect & Pairs & Majority (\%) & RoB. & DeB. & Diff. & RoB. & DeB. \\
+\midrule
+Shipping & 1515 & 57.6 & 97.3 & 98.5 & +1.3 & 97.2 & 99.1 \\
+Trust & 1181 & 63.0 & 98.6 & 99.3 & +0.7 & 97.9 & 99.3 \\
+Item quality & 745 & 84.3 & 95.8 & 98.7 & +2.8 & 76.1 & 93.2 \\
+Customer service & 649 & 52.5 & 96.8 & 98.8 & +2.0 & 97.4 & 99.4 \\
+Pricing & 465 & 89.5 & 92.7 & 96.6 & +3.9 & 49.0 & 79.6 \\
+Product features & 316 & 55.4 & 92.4 & 97.5 & +5.1 & 92.2 & 97.9 \\
+Refund process & 278 & 67.6 & 91.7 & 93.5 & +1.8 & 92.6 & 93.6 \\
+Product availability & 238 & 91.6 & 94.5 & 97.5 & +2.9 & 55.0 & 85.0 \\
+App experience & 221 & 76.9 & 95.5 & 96.8 & +1.4 & 90.2 & 94.1 \\
+Delivered product status & 212 & 82.5 & 94.3 & 95.3 & +0.9 & 97.7 & 96.6 \\
+Return process & 201 & 57.2 & 94.0 & 94.5 & +0.5 & 89.5 & 91.9 \\
+Information & 97 & 84.5 & 90.7 & 93.8 & +3.1 & 97.6 & 98.8 \\
+Payment & 57 & 70.2 & 100.0 & 100.0 & +0.0 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} RoB.\ = RoBERTa, DeB.\ = DeBERTa-v3, Diff.\ = DeBERTa-v3 minus RoBERTa. Majority is the share of the more common polarity of that aspect. The mean accuracy over the 13 aspects is 94.96\% for RoBERTa and 96.98\% for DeBERTa-v3 (our calculation); it differs from Table~\ref{tab:folds} because the aspects are not weighted by size.}
+\end{table}
+
+\subsection{Reviews with mixed polarity}\label{sec:mixed}
+
+A review that is positive about one aspect and negative about another is the case that review-level sentiment cannot handle, and so it is the case ABSA is for. We split the 2{,}767 reviews by their labels and computed the accuracy of each model on each group, using the saved predictions (Table~\ref{tab:mixed}). On the 274 mixed reviews (900 pairs), RoBERTa is correct on 83.7\% of the pairs and DeBERTa-v3 on 91.6\%. The difference of 7.9 points is much larger than the difference on any other group (0.3 to 1.6 points). Both models do worse on mixed reviews than on the others. Counting pairs, DeBERTa-v3 is correct where RoBERTa is wrong in 162 cases, RoBERTa is correct where DeBERTa-v3 is wrong in 46 cases, and both are wrong in 84 cases. We did not run a significance test for this. Pairs from one review are not independent, so a valid test must resample whole reviews. This is planned for Semester VIII.
+
+\begin{table}[!htb]
+\caption{Accuracy by type of review}\label{tab:mixed}
+{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Accuracy (\%)} \\
+\cmidrule(l){4-6}
+Review type & Reviews & Pairs & RoBERTa & DeBERTa-v3 & Diff. \\
+\midrule
+One aspect & 1026 & 1026 & 96.9 & 98.4 & +1.6 \\
+All positive & 943 & 2703 & 98.9 & 99.2 & +0.3 \\
+All negative & 524 & 1546 & 97.6 & 98.9 & +1.3 \\
+\midrule
+Mixed & 274 & 900 & 83.7 & 91.6 & +7.9 \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} ``One aspect'' means a review with a single present aspect. ``Mixed'' means at least one positive and one negative aspect. Computed from \texttt{predictions.csv} of both models (same pairs and folds).}
+\end{table}
+
+\subsection{Evaluation loss during training}
+
+Figure~\ref{fig:loss} shows the evaluation loss after each epoch. In all four folds, the final loss of RoBERTa is above its lowest value, by 0.022 to 0.079 (mean 0.048). The final loss of DeBERTa-v3 is also above its lowest value in all four folds, but by much less, 0.002 to 0.023 (mean 0.010). The accuracy of both models mostly rose over the epochs, with a few small dips (Table~\ref{tab:folds} gives the final value). This means that a model can become less well calibrated, with its probabilities more extreme, while its accuracy still improves. The loss values in the figure are cross-entropy on one fold per curve, so we describe the pattern but do not draw a conclusion about overfitting from it. It will be checked with calibration measures (expected calibration error) in the full study, and a validation set will be used to choose the stopping point instead of the last epoch.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/val_loss_curves.pdf}
+\caption{Evaluation loss after each epoch for the four folds}\label{fig:loss}
+{\singlespacing\footnotesize\textit{Note.} Cross-entropy on the test fold, from \texttt{results.json}. Each line is one fold.}
+\end{figure}
+
+\subsection{What the pilot supports and what it does not}
+
+The pilot gives first evidence, for one seed and a simplified task, that DeBERTa-v3 is more accurate than RoBERTa on this data, and that the difference is larger on rare negatives and on reviews with mixed polarity. It is consistent with H1, but H1 is defined for the full multi-label task with several seeds and a bootstrap, and has not been tested. The pilot says nothing about focal loss (H2), the gated hybrid (H3) or the combination (H4). The results should not be compared with the numbers in the dataset paper, because the exact setting of that paper may differ from ours. 
+
+\subsection{Joint comparison with the second report}
+
+This section compares RoBERTa (the report of Bhavya Parashar) and DeBERTa-v3 (the report of Vivek Nishad) on the same pairs, folds and settings (Table~\ref{tab:settings}). All results are from the pilot: one seed, and a simplified task in which the aspect is given.
+
+\textit{Overall.} DeBERTa-v3 reached an accuracy of $97.89\pm0.27$ and RoBERTa $96.02\pm0.54$ (area under the ROC curve 0.9962 and 0.9909). DeBERTa-v3 was higher in all four folds, by 1.10, 1.88, 1.75 and 2.79 points (Table~\ref{tab:folds}). On the same 6{,}175 pairs, DeBERTa-v3 made 130 errors and RoBERTa 246. DeBERTa-v3 was right where RoBERTa was wrong in 162 pairs, RoBERTa was right where DeBERTa-v3 was wrong in 46, and both were wrong in 84.
+
+\textit{By aspect.} The mean accuracy over the 13 aspects was 96.98\% for DeBERTa-v3 and 94.96\% for RoBERTa. DeBERTa-v3 was at least as accurate on every aspect, with equal scores only on Payment (Table~\ref{tab:aspect}). The gap was largest where the negative class is rare. The negative recall was 49.0\% against 79.6\% on Pricing, 55.0\% against 85.0\% on Product availability, and 76.1\% against 93.2\% on Item quality (RoBERTa first). On aspects with many negative pairs, such as Shipping and Trust, both models were above 97\% and the gap was small.
+
+\textit{By review type.} On the 900 pairs from reviews with mixed sentiment, the accuracy was 91.56\% for DeBERTa-v3 and 83.67\% for RoBERTa. On the other three types of review the gap was between 0.3 and 1.6 points (Table~\ref{tab:mixed}).
+
+\textit{Training behaviour.} After the last epoch, the evaluation loss of RoBERTa was above its minimum in all four folds, by 0.022 to 0.079 (mean 0.048). That of DeBERTa-v3 was also above its minimum in all four folds, but by only 0.002 to 0.023 (mean 0.010).
+
+\textit{Cost.} \texttt{roberta-base} has about 125 million parameters and \texttt{deberta-v3-base} about 184 million, of which most of the difference is the larger embedding table (published figures). Training time and latency are not compared here. They are among the planned controls.
+
+\textit{What this does and does not show.} The pilot is consistent with H1, but it does not test it. It has one seed, no significance test, and a task that does not require detecting which aspects are present. The learning rate was chosen after seeing RoBERTa results on the same data and was not tuned separately for DeBERTa-v3. The comparison also says nothing about focal loss (H2) or the hybrid (H3). These are planned for Semester VIII, with repeated seeds and a paired bootstrap over whole reviews.
+\section{Limitation Observed during Implementation}
+
+\begin{itemize}[leftmargin=1.5cm,itemsep=3pt]
+  \item \textbf{Simplified task.} The aspect is given, so the model never decides whether an aspect is present. Detecting presence, which is the hard part of ABSA and the main target of the study, is not tested.
+  \item \textbf{One seed.} Differences between models of about one point may change with another seed. The fold standard deviation is not a substitute for the variation between seeds.
+  \item \textbf{No separate validation set.} The reported numbers are measured on the test folds after the last epoch. The training did not use the test folds to choose a setting, but we did not keep a validation set either. 
+  \item \textbf{Small data and rare aspects.} The negative counts of the rare aspects are small, so their scores change a lot with a few pairs. A single wrong pair on Product availability changes the negative recall by 5 points.
+  \item \textbf{Accuracy hides rare negatives.} Accuracy is dominated by the common aspects. The negative recall and the per-aspect scores are needed to see the rare ones, which is why the full study uses macro F1 on presence and per-aspect scores.
+  \item \textbf{Dependent pairs.} Pairs from one review are correlated. Any significance test or interval must resample reviews, not pairs.
+  \item \textbf{Label quality.} We have not checked the labels ourselves, apart from the Packaging audit. Errors in the labels would limit the scores, and the planned human-verified test set addresses this. The dataset paper reports that two of its authors annotated the reviews independently and settled differences by discussion \parencite{davoodi2026aspectbased}, so the labels are human labels. % VERIFY against the full paper
+  \item \textbf{Possible overlap between folds.} Grouping by review stops leakage inside one review. Reviews that are near copies of each other (for example, a customer who posted twice) could still fall in different folds. We did not check for this.
+  \item \textbf{Truncation.} Reviews are cut at 256 tokens. We did not count how many reviews are longer.
+  \item \textbf{Software issues.} The script handles two differences between versions of the Transformers library (the names of the warm-up and evaluation arguments). It also converts the model to full precision before mixed-precision training. Each fold's saved curve repeats its last row, because the final evaluation is logged again. This duplicate row is harmless, and it was removed when drawing Figure~\ref{fig:loss}.
+\end{itemize}
+
+\section{Ethical and Practical Considerations}
+
+\textbf{Data and privacy.} The data consists of public customer reviews from Trustpilot. Reviews can contain names, order details or other personal information. We use them only for research, we do not try to identify any reviewer, and we do not reproduce full reviews in this report. 
+
+\textbf{Licence and terms.} The processed dataset is published on figshare (DOI 10.6084/m9.figshare.24980994.v1), and the original reviews come from the public Trustpilot site. The article of \textcite{davoodi2026aspectbased} is open access under CC BY 4.0, but the figshare page that we checked did not state a licence for the dataset itself. The planned expansion of the data (Chapter~\ref{ch:problem}) depends on the same check.
+
+\textbf{Fairness and scope.} The data covers five fashion shops and English-language reviews only. A model trained on it may not work for other products, other languages or other time periods. The report makes no claim beyond this data, and the planned tests across time and company (RQ6) are meant to measure this.
+
+\textbf{Use of the results.} A shop could use aspect-level scores to decide what to fix. Wrong scores on rare aspects could hide real complaints. For this reason, the study reports the per-aspect results and the calibration, and does not report accuracy alone.
+
+\textbf{Practical limits.} The work is done by two students on limited hardware (Section~\ref{sec:dataset} and Chapter~\ref{ch:problem}), which is why the base-size models and a small number of runs are used. The pre-trained models are public and no personal data is sent to a paid service. The use of AI tools in preparing the report is declared separately in line with the university's rules.

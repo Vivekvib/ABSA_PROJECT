@@ -1,0 +1,58 @@
+\chapter{Introduction}\label{ch:intro}
+% VERIFY before submission: every claim attached to a citation below is taken from the short notes in your
+% 53-paper table, not from the full papers. Open each cited paper and check the claim. Keys are in citation_keys.txt.
+
+\section{Background}
+
+Online shops collect large numbers of customer reviews, and companies read them to find out what customers like and what goes wrong. A single star rating, or a single positive or negative label for a whole review, hides much of this detail. One customer can praise the quality of an item and complain about delivery in the same review. Aspect-based sentiment analysis (ABSA) addresses this by finding the aspects a text talks about and the sentiment expressed towards each of them \parencite{zhang2023survey}. The MAMS dataset was built so that every sentence contains at least two aspects with different sentiments, because a model can otherwise take a shortcut by predicting the sentiment of the whole sentence \parencite{jiang2019challenge}. The same pattern appears in the data used in this work: of 2,782 usable reviews, 274 (9.8\%) contain at least one positive and at least one negative aspect (our own count).
+
+This work uses ABSA in a fixed-category form. Given a review, the system first decides which aspect categories from a fixed list are mentioned. This step is called aspect category detection \parencite{chebolu2023survey}. Because one review can mention several aspects, it is a multi-label classification problem. For every aspect that is present, the system then predicts whether the sentiment is positive or negative.
+
+Pre-trained transformer encoders are the usual starting point for such tasks. BERT introduced deeply bidirectional pre-trained representations that can be fine-tuned for many tasks \parencite{devlin2019bert}. RoBERTa re-examined the choices made in BERT's pre-training and improved on them \parencite{liu2019roberta}. DeBERTa separates the content and the position of a word in its attention mechanism \parencite{he2020deberta}, and DeBERTa-v3 changes the pre-training objective to an ELECTRA-style one with gradient-disentangled embedding sharing \parencite{he2021debertav3}. These models score well on general language benchmarks, but a good benchmark score does not by itself show that a model is better on a particular task such as e-commerce ABSA. That has to be tested.
+
+A second difficulty is class imbalance. Some aspects are mentioned often and others rarely. In the data used here, for example, Shipping has 1,515 labelled mentions while Payment has only 57 (Chapter~\ref{ch:method}). The sentiment inside an aspect can also be one-sided: Pricing and Product availability are about 90\% positive. A model trained with ordinary cross-entropy loss can reach a high overall score by doing well on the frequent cases and neglecting the rare ones. Focal loss reduces the weight of examples the model already classifies easily, so that training concentrates on the harder ones \parencite{lin2017focal}. It was first proposed for object detection. In text, focal loss has been used with RoBERTa for imbalanced multi-label emotion classification \parencite{kesanam2025nitkvital}, with DeBERTa-v3 for news subjectivity detection \parencite{jambulkar2025arcturus}, and in an aspect-level sentiment model built on BERT and RoBERTa \parencite{feng2023aspectlevel}. Focal loss is therefore not new. The open question for this project is whether it helps the rare aspects of customer reviews without hurting the common ones.
+
+\section{Overview of this Work}
+
+The task studied is to predict, for each review, (1) which aspects are present and (2) for each present aspect, whether the sentiment is positive or negative. The labelled data has no neutral class, so neutral sentiment is left for future work.
+
+The data comes from \textcite{davoodi2026aspectbased}, who collected Trustpilot reviews of five fashion shops and labelled them with 14 aspect categories and a binary polarity. Their data gives 2,782 usable reviews. In the copy used here, the labels for one aspect, Packaging, are corrupted, so Packaging is excluded for now and 13 aspects are used. This is explained in Section~\ref{sec:dataset}.
+
+The agreed design is a $3\times2$ comparison. Three encoders are compared: RoBERTa, DeBERTa-v3 and a gated hybrid that combines both. Each is trained with two losses, binary cross-entropy and focal loss. Several controls are planned so that any gain can be traced to its real source: a probability ensemble of RoBERTa and DeBERTa-v3, a concatenation-fusion model, an ensemble of two DeBERTa-v3 runs of the same total size, a class-weighted cross-entropy comparator, and measurements of parameter count and speed.
+
+The work is shared between two students. This report is written with DeBERTa-v3 as its main focus. RoBERTa and the other components are still described, in less detail. A companion report by Bhavya Parashar takes RoBERTa as its main focus, and the results of the two reports are brought together in a joint comparison (Section~\ref{sec:results}).
+
+\section{Contributions and Novelty Statement}
+
+At the end of Semester VII, the contributions of this report are the following.
+\begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
+  \item A documented research design: problem, scope, objectives, research questions, hypotheses and an evaluation plan (Chapter~\ref{ch:problem}).
+  \item An audit of the dataset, including the finding that the Packaging labels are corrupted (Chapter~\ref{ch:method}).
+  \item A pilot comparison of RoBERTa and DeBERTa-v3 on a simplified version of the task (Chapter~\ref{ch:method}).
+\end{itemize}
+The experiments on the full task are planned for Semester VIII.
+
+We do not claim that focal loss with RoBERTa or DeBERTa is new, as the examples above show. Gated fusion is also not new in general. Learned gates have been used to fuse separate feature streams \parencite{arevalo2017gated}, and a gated RoBERTa that uses product category has been applied to review aspects and sentiment \parencite{tian2020pipeline}. Focal loss has also been paired with DeBERTa in recent shared-task systems.
+A two-stage DeBERTa model for multi-label, multi-class role classification
+in SemEval-2025 Task~10 used focal loss against category imbalance
+\parencite{li2025ynu}, and a DeBERTa-v3-base system for SemEval-2026
+Task~6 combined focal loss with LLM-augmented minority-class data
+\parencite{syed2026duluth}. Using RoBERTa and DeBERTa together is not new
+either: the top-ranked system in SemEval-2025 Task~9, Subtask~1, was an
+ensemble of BERT-family models that included RoBERTa-large and
+DeBERTa-v3-large and was trained with focal loss \parencite{le2025anastasia}.
+These systems address other tasks (role classification, political-question
+clarity, food-hazard classification), so they show that each ingredient
+exists separately rather than testing the combination we study. The claim we make is narrower: to the best of our knowledge, from a limited search (Chapter~\ref{ch:lit}), no earlier study compares RoBERTa, DeBERTa-v3 and a gated hybrid under cross-entropy and focal loss for multi-label e-commerce ABSA with attention to rare aspects. The class-dependent weighting rule that we use with focal loss is our own proposal, not a published formula, and it will be tested against standard alternatives.
+
+\section{Scope of this Report}
+
+This report covers the first part of a two-semester project. Three things have been done in Semester VII: a literature review (Chapter~\ref{ch:lit}), the research design (Chapter~\ref{ch:problem}), and a pilot study (Chapter~\ref{ch:method}).
+
+The pilot uses a simplified task. The aspect name is given to the model together with the review, and the model only decides whether the sentiment for that aspect is positive or negative. The model therefore never has to detect which aspects are present, which is the harder part of the full task. RoBERTa and DeBERTa-v3 were trained under identical settings with four-fold cross-validation and one random seed. DeBERTa-v3 scored higher than RoBERTa in all four folds. Because of the simplification and the single seed, these results are preliminary and are not the final results of the study.
+
+The following are planned for Semester VIII and have \emph{not} been done: aspect presence detection and joint presence-and-polarity prediction; focal loss; the gated hybrid and the controls; the human-verified test set; repeated runs with several seeds and paired bootstrap tests; and the temporal and cross-company robustness checks. Hypotheses H2, H3 and H4 (Chapter~\ref{ch:problem}) are untested.
+
+\section{Organisation of the Report}
+
+Chapter~\ref{ch:problem} states the motivation and the problem and gives the objectives, research questions and hypotheses. Chapter~\ref{ch:prelim} sets out the notation, the loss functions, the hybrid model and the metrics. Chapter~\ref{ch:lit} reviews the literature and states the research gap. Chapter~\ref{ch:method} describes the dataset, tools and code, reports the pilot results and discusses limitations and ethics. Chapter~\ref{ch:conclusion} concludes and presents the plan for Semester VIII. The references and the appendix follow.

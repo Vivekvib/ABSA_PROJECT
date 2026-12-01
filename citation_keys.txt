@@ -1,0 +1,54 @@
+ID	Citation key	Title (start)
+1	davoodi2026aspectbased	Aspect-based sentiment classification of user reviews to understand cu
+2	davoodi2026automating	Automating customer feedback analysis in e-commerce: A multi-model app
+3	rana2025hybrid	A hybrid deep learning model for analyzing the sentiments of products
+4	perikos2024explainable	Explainable aspect-based sentiment analysis using transformer models
+5	waheeb2024multitask	Multi-task aspect-based sentiment: A hybrid sampling and stance detect
+6	tian2020pipeline	A pipeline of aspect detection and sentiment analysis for e-commerce c
+7	bai2026joint	Joint deep learning of sentiment and user profiles from electronic com
+8	praveen2025ecommerce	E-commerce product sentiment assessment and aspect analysis
+9	feng2023aspectlevel	Aspect-level sentiment classification with fused local and global cont
+10	chebolu2023survey	Survey on aspect category detection
+11	subbaiah2024aspect	Aspect category learning and sentimental analysis using weakly supervi
+12	islam2025banglasentnet	BanglaSentNet: An explainable hybrid deep learning framework for multi
+13	liao2021improved	An improved aspect-category sentiment analysis model for text sentimen
+14	moushi2026multiaspect	Multi-aspect sentiment classification on USA-based Amazon customer rev
+15	jayakody2024aspectbased	Aspect-based sentiment analysis techniques: A comparative study
+16	kesanam2025nitkvital	NITK-VITAL at SemEval-2025 Task 11: Focal-RoBERTa: Addressing class im
+17	neveditsin2025annotation	From annotation to adaptation: Metrics, synthetic data, and aspect ext
+18	chen2025review	Using review combination and pseudo-tokens for aspect sentiment quad p
+19	wang2025error	Error comparison optimization for large language models on aspect-base
+20	bao2025exploring	Exploring hybrid sampling inference for aspect-based sentiment analysi
+21	lin2017focal	Focal loss for dense object detection
+22	cui2019classbalanced	Class-balanced loss based on effective number of samples
+23	ridnik2021asymmetric	Asymmetric loss for multi-label classification
+24	wu2020distributionbalanced	Distribution-balanced loss for multi-label classification in long-tail
+25	huang2021balancing	Balancing methods for multi-label text classification with long-tailed
+26	guo2017calibration	On calibration of modern neural networks
+27	mukhoti2020calibrating	Calibrating deep neural networks using focal loss
+28	sechidis2011stratification	On the stratification of multi-label data
+29	devlin2019bert	BERT: Pre-training of deep bidirectional transformers for language und
+30	liu2019roberta	RoBERTa: A robustly optimized BERT pretraining approach
+31	he2020deberta	DeBERTa: Decoding-enhanced BERT with disentangled attention
+32	he2021debertav3	DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gra
+33	arevalo2017gated	Gated multimodal units for information fusion
+34	sun2019bert	Utilizing BERT for aspect-based sentiment analysis via constructing au
+35	xu2019bert	BERT post-training for review reading comprehension and aspect-based s
+36	jiang2019challenge	A challenge dataset and effective models for aspect-based sentiment an
+37	cai2021aspectcategoryopinionsentiment	Aspect-category-opinion-sentiment quadruple extraction with implicit a
+38	zhang2021aspect	Aspect sentiment quad prediction as paraphrase generation
+39	liu2021aspect	Solving aspect category sentiment analysis as a text generation task
+40	cai2020aspectcategory	Aspect-category based sentiment analysis with hierarchical graph convo
+41	li2021dual	Dual graph convolutional networks for aspect-based sentiment analysis
+42	wang2020relational	Relational graph attention network for aspect-based sentiment analysis
+43	pontiki2014semeval	SemEval-2014 Task 4: Aspect based sentiment analysis
+44	pontiki2015semeval	SemEval-2015 Task 12: Aspect based sentiment analysis
+45	pontiki2016semeval	SemEval-2016 Task 5: Aspect based sentiment analysis
+46	hua2024systematic	A systematic review of aspect-based sentiment analysis: Domains, metho
+47	chebolu2023review	A review of datasets for aspect-based sentiment analysis
+48	zhang2023survey	A survey on aspect-based sentiment analysis: Tasks, methods, and chall
+49	smid2025laca	LACA: Improving cross-lingual aspect-based sentiment analysis with LLM
+50	silcenco2025retailcorpus	A retail-corpus for aspect-based sentiment analysis with large languag
+51	ventirozos2025aspectsentiment	Aspect–sentiment quad prediction with distilled large language models
+52	jayakody2024instructdeberta	Instruct-DeBERTa: A hybrid approach for aspect-based sentiment analysi
+53	jambulkar2025arcturus	Arcturus at CheckThat! 2025: DeBERTa-v3-base for multilingual subjecti

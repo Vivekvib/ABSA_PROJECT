@@ -1,0 +1,162 @@
+\chapter{Appendix}\label{ch:appendix}
+% VERIFY: all tables in this appendix are generated from your Stage 1 files (results.json, per_aspect_report.csv, predictions.csv).
+% The commands in Section 8.4 are rebuilt from the arguments saved in results.json, not from your shell history.
+
+This appendix gives the details that would crowd the main text: the abbreviations, the results of the pilot fold by fold and epoch by epoch, the full per-aspect table, the settings and commands that reproduce the pilot, and the code of the mixed-polarity analysis.
+
+\section{Abbreviations}
+
+\begin{table}[!htb]
+\caption{Abbreviations used in this report}\label{tab:abbrev}
+{\singlespacing\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l p{10cm}@{}}
+\toprule
+Abbreviation & Meaning \\
+\midrule
+ABSA & Aspect-based sentiment analysis \\
+BCE & Binary cross-entropy \\
+BERT & Bidirectional Encoder Representations from Transformers \\
+DeBERTa & Decoding-enhanced BERT with disentangled attention \\
+ECE & Expected calibration error \\
+AUC & Area under the ROC curve \\
+PR-AUC & Area under the precision--recall curve \\
+F1 & Harmonic mean of precision and recall \\
+RoBERTa & Robustly optimised BERT pre-training approach \\
+SD & Standard deviation \\
+RQ, H & Research question, hypothesis \\
+WP & Work package \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Pilot Results by Fold and Epoch}\label{sec:app-folds}
+
+Tables~\ref{tab:app-acc} and~\ref{tab:app-loss} give the accuracy and the evaluation loss on the test fold after each epoch, for each fold of the pilot. The last column of each table is the value after the last epoch. For the accuracy, this is the value reported in Table~\ref{tab:folds}. These curves are logged by the \texttt{Trainer} at the end of each epoch.
+
+\begin{table}[!htb]
+\caption{Accuracy (\%) on the test fold after each epoch}\label{tab:app-acc}
+{\singlespacing\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l c r r r r r@{}}
+\toprule
+Model & Fold & Epoch 1 & Epoch 2 & Epoch 3 & Epoch 4 & Epoch 5 \\
+\midrule
+RoBERTa & 1 & 93.84 & 95.27 & 95.85 & 96.63 & 96.57 \\
+RoBERTa & 2 & 93.78 & 94.43 & 94.62 & 95.40 & 95.72 \\
+RoBERTa & 3 & 93.66 & 95.15 & 94.83 & 96.25 & 96.51 \\
+RoBERTa & 4 & 92.61 & 93.71 & 94.43 & 95.01 & 95.27 \\
+\midrule
+DeBERTa-v3 & 1 & 95.72 & 96.63 & 97.54 & 97.60 & 97.67 \\
+DeBERTa-v3 & 2 & 94.49 & 96.82 & 97.28 & 97.54 & 97.60 \\
+DeBERTa-v3 & 3 & 95.08 & 96.18 & 98.06 & 98.19 & 98.25 \\
+DeBERTa-v3 & 4 & 95.07 & 95.46 & 97.67 & 97.93 & 98.06 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htb]
+\caption{Evaluation loss (cross-entropy) on the test fold after each epoch}\label{tab:app-loss}
+{\singlespacing\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l c r r r r r@{}}
+\toprule
+Model & Fold & Epoch 1 & Epoch 2 & Epoch 3 & Epoch 4 & Epoch 5 \\
+\midrule
+RoBERTa & 1 & 0.2352 & 0.1600 & 0.1652 & 0.1926 & 0.1947 \\
+RoBERTa & 2 & 0.1924 & 0.1744 & 0.2182 & 0.2454 & 0.2293 \\
+RoBERTa & 3 & 0.2699 & 0.1598 & 0.1412 & 0.1570 & 0.1634 \\
+RoBERTa & 4 & 0.2180 & 0.1981 & 0.2205 & 0.2716 & 0.2771 \\
+\midrule
+DeBERTa-v3 & 1 & 0.1761 & 0.1551 & 0.1388 & 0.1299 & 0.1430 \\
+DeBERTa-v3 & 2 & 0.1949 & 0.1516 & 0.1775 & 0.1599 & 0.1741 \\
+DeBERTa-v3 & 3 & 0.2072 & 0.1537 & 0.1000 & 0.1089 & 0.1031 \\
+DeBERTa-v3 & 4 & 0.2097 & 0.2299 & 0.1262 & 0.1394 & 0.1279 \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} Figure~\ref{fig:loss} shows the same values. The lowest loss of each fold is not always at the last epoch.}
+\end{table}
+
+\section{Full Per-Aspect Results}\label{sec:app-aspect}
+
+Table~\ref{tab:app-aspect} adds the F1 score to the columns of Table~\ref{tab:aspect}. F1 is the macro F1 of the two polarity classes for that aspect, that is, the unweighted mean of the F1 of the positive class and the F1 of the negative class. It is therefore lower than the accuracy on one-sided aspects such as Pricing, where the negative class is small and hard. Negative recall is the share of the truly negative pairs that the model labels negative.
+
+\begin{table}[!htb]
+\caption{Pilot results by aspect, with F1 and negative recall (\%)}\label{tab:app-aspect}
+{\singlespacing\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Accuracy} & \multicolumn{2}{c}{F1} & \multicolumn{2}{c}{Neg.\ recall} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Aspect & Pairs & Pos. & Maj. & RoB. & DeB. & RoB. & DeB. & RoB. & DeB. \\
+\midrule
+Shipping & 1515 & 57.6 & 57.6 & 97.3 & 98.5 & 97.2 & 98.5 & 97.2 & 99.1 \\
+Trust & 1181 & 63.0 & 63.0 & 98.6 & 99.3 & 98.5 & 99.3 & 97.9 & 99.3 \\
+Item quality & 745 & 84.3 & 84.3 & 95.8 & 98.7 & 91.4 & 97.4 & 76.1 & 93.2 \\
+Customer service & 649 & 47.5 & 52.5 & 96.8 & 98.8 & 96.8 & 98.8 & 97.4 & 99.4 \\
+Pricing & 465 & 89.5 & 89.5 & 92.7 & 96.6 & 77.3 & 90.5 & 49.0 & 79.6 \\
+Product features & 316 & 55.4 & 55.4 & 92.4 & 97.5 & 92.3 & 97.4 & 92.2 & 97.9 \\
+Refund process & 278 & 32.4 & 67.6 & 91.7 & 93.5 & 90.7 & 92.7 & 92.6 & 93.6 \\
+Product availability & 238 & 91.6 & 91.6 & 94.5 & 97.5 & 80.0 & 91.8 & 55.0 & 85.0 \\
+App experience & 221 & 76.9 & 76.9 & 95.5 & 96.8 & 93.6 & 95.6 & 90.2 & 94.1 \\
+Delivered product status & 212 & 17.5 & 82.5 & 94.3 & 95.3 & 89.7 & 92.0 & 97.7 & 96.6 \\
+Return process & 201 & 57.2 & 57.2 & 94.0 & 94.5 & 93.8 & 94.4 & 89.5 & 91.9 \\
+Information & 97 & 15.5 & 84.5 & 90.7 & 93.8 & 79.3 & 86.7 & 97.6 & 98.8 \\
+Payment & 57 & 29.8 & 70.2 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} Pos.\ = positive share, Maj.\ = majority-class share, RoB.\ = RoBERTa, DeB.\ = DeBERTa-v3. Source: \texttt{per\_aspect\_report.csv}. Aspects with 57 to 97 pairs (Payment, Information) should not be interpreted on their own.}
+\end{table}
+
+\section{Settings and Commands to Reproduce the Pilot}\label{sec:app-commands}
+
+The two runs differ only in the model name and the output folder. The arguments below are those saved in the two \texttt{results.json} files. 
+
+\begin{lstlisting}[caption={Commands for the two pilot runs},label={lst:commands}]
+python train_roberta.py --data data/pairs.csv --model roberta-base \
+    --lr 2e-5 --epochs 5 --batch-size 8 --max-len 256 --folds 4 \
+    --seed 42 --warmup 0.06 --fp16 --out runs/R_ce
+
+python train_roberta.py --data data/pairs.csv \
+    --model microsoft/deberta-v3-base \
+    --lr 2e-5 --epochs 5 --batch-size 8 --max-len 256 --folds 4 \
+    --seed 42 --warmup 0.06 --fp16 --out runs/D_ce
+\end{lstlisting}
+
+Each run writes \texttt{results.json}, \texttt{results\_partial.json}
+(saved after each fold) and \texttt{predictions.csv} to its output folder.
+The arguments not shown take the script's defaults: no classifier dropout is
+set, bf16 is off, and all folds and all reviews are used. All runs were
+performed on a laptop with an NVIDIA GeForce RTX 3050 Laptop GPU (6\,GB
+GDDR6, CUDA compute capability 8.6), under Windows 11 Home (version 25H2)
+with NVIDIA driver 621.24 and CUDA runtime 13.5. The software environment
+used Python 3.11.15, PyTorch 2.15.0+cu132 (CUDA 13.2), Hugging Face
+Transformers 5.23.0 and scikit-learn 1.9.1.
+\section{Code of the Mixed-Polarity Analysis}\label{sec:app-mixed}
+
+Listing~\ref{lst:mixed} builds Table~\ref{tab:mixed} from the two prediction files. A review is ``one aspect'' if it has one pair, ``all positive'' or ``all negative'' if all its pairs have the same label, and ``mixed'' otherwise. No model is run again.
+
+\begin{lstlisting}[caption={Accuracy by type of review, from the saved predictions},label={lst:mixed}]
+import pandas as pd
+
+R = pd.read_csv("runs/R_ce/predictions.csv")
+D = pd.read_csv("runs/D_ce/predictions.csv")
+m = R.merge(D, on=["review_id", "row_id", "aspect", "label", "fold"],
+            suffixes=("_R", "_D"))
+m["cR"] = m.pred_R == m.label      # RoBERTa correct
+m["cD"] = m.pred_D == m.label      # DeBERTa-v3 correct
+
+g = m.groupby("review_id").label.agg(["size", "sum"])
+def kind(r):
+    if r["size"] == 1:        return "One aspect"
+    if r["sum"] == r["size"]: return "All positive"
+    if r["sum"] == 0:         return "All negative"
+    return "Mixed"
+m["type"] = m.review_id.map(g.apply(kind, axis=1))
+
+print(m.groupby("type").agg(reviews=("review_id", "nunique"),
+                            pairs=("label", "size"),
+                            roberta=("cR", "mean"),
+                            deberta=("cD", "mean")))
+\end{lstlisting}

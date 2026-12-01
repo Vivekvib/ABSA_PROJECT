@@ -1,0 +1,153 @@
+\chapter{Literature Review}\label{ch:lit}
+% VERIFY, READ THIS FIRST. Status of the claims in this chapter:
+%  OPENED (page/abstract checked while drafting): davoodi2026aspectbased, tian2020pipeline, feng2023aspectlevel,
+%    kesanam2025nitkvital, jambulkar2025arcturus, moushi2026multiaspect, jayakody2024instructdeberta,
+%    jayakody2024aspectbased, syed2026duluth. The numbers quoted for these come from those pages.
+%  WELL-KNOWN (described from general knowledge of the paper, still open it and check): lin2017focal, devlin2019bert, liu2019roberta,
+%    he2020deberta, he2021debertav3, sun2019bert, xu2019bert, cui2019classbalanced, ridnik2021asymmetric, wu2020distributionbalanced,
+%    guo2017calibration, mukhoti2020calibrating, sechidis2011stratification, arevalo2017gated, pontiki2014semeval, pontiki2015semeval,
+%    pontiki2016semeval, jiang2019challenge, zhang2021aspect, cai2021aspectcategoryopinionsentiment.
+%  TITLE-ONLY (described only from the title, venue and category in your 53-paper table; NOT opened):
+%    davoodi2026automating, rana2025hybrid, perikos2024explainable, waheeb2024multitask, bai2026joint, praveen2025ecommerce,
+%    chebolu2023survey, chebolu2023review, subbaiah2024aspect, islam2025banglasentnet, liao2021improved,
+%    neveditsin2025annotation, chen2025review, wang2025error, bao2025exploring, huang2021balancing,
+%    liu2021aspect, cai2020aspectcategory, li2021dual, wang2020relational, hua2024systematic, zhang2023survey, smid2025laca,
+%    silcenco2025retailcorpus, ventirozos2025aspectsentiment.
+%  Open every TITLE-ONLY paper and edit its sentence before submission. DU asks for at least 50 sources, and the examiner may ask about any of them.
+
+This chapter reviews the work that this study builds on. It starts with the search that produced the sources (Section~\ref{sec:search}), then reviews them by theme (Section~\ref{sec:related}), and ends with the research gap (Section~\ref{sec:gap}).
+
+\section{Search Strategy}\label{sec:search}
+
+
+\begin{table}[!htb]
+\caption{Record of the literature search}\label{tab:search}
+{\singlespacing\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+Source & Keyword string & Date & Kept \\
+\midrule
+Google Scholar & (``Aspect-Based Sentiment Analysis'' OR ABSA) AND (``E-commerce Reviews'' OR ``Customer Satisfaction'') AND (``Aspect Category Detection'' OR ``Sentiment Classification'') & 23 Sep 2026 & 12 \\
+\midrule
+ACL Anthology & (``Aspect-Based Sentiment Analysis'' OR ``Aspect Sentiment Classification'') AND (BERT OR RoBERTa OR DeBERTa) AND (``Multi-Task Learning'' OR ``Aspect Category Detection'') & 23 Sep 2026 & 11 \\
+\midrule
+arXiv & (DeBERTa-v3 OR RoBERTa OR Transformer) AND (``Aspect-Based Sentiment Analysis'' OR ``Multi-Label Classification'') AND (``Hybrid Models'' OR ``Gated Fusion'') & 25 Sep 2026 & 7 \\
+\midrule
+Other databases & (``Focal Loss'' OR ``Class Imbalance'' OR ``Long-Tailed Classification'') AND (``Multi-Label Learning'' OR ``Sentiment Analysis'') AND (``Model Calibration'' OR ``Cross-Validation'' OR ``Transformer Models'') & 25 Sep 2026 & 23 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Inclusion and exclusion criteria.} The criteria proposed here are the following. A paper is included if it (a) concerns aspect-based sentiment analysis, aspect category detection, or sentiment analysis of e-commerce reviews; or (b) introduces a method used in this study, namely a pre-trained encoder, a loss function for imbalanced data, a fusion method, or an evaluation method; and (c) is a peer-reviewed paper, a proceedings paper, or a preprint with a clear author list. Papers are excluded if they cannot be opened in full, or if they only repeat the results of another paper in the list. Preprints are marked as such in the reference list.
+
+\textbf{The source set.} The search gave 53 sources. Table~\ref{tab:categories} groups them by theme. Each theme is reviewed in Section~\ref{sec:related}. Of the 53 sources reviewed, [N] are peer-reviewed publications (journal
+articles, conference or workshop proceedings, or book chapters), [N] are
+preprints (including arXiv versions not yet published in proceedings), and
+[N] are other sources (technical reports, documentation or web resources).
+The remaining [N] entries could not be classified from the available metadata
+and are listed in the reference list for completeness.
+
+\begin{table}[!htb]
+\caption{The 53 sources by theme}\label{tab:categories}
+{\singlespacing\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Theme & Sources \\
+\midrule
+E-commerce and applied review analysis & 9 \\
+Focal loss, imbalance and multi-label learning & 9 \\
+Aspect-category, multi-task and graph models & 9 \\
+Large language models, augmentation and generative ABSA & 8 \\
+Surveys and explainability & 5 \\
+Encoders and learned fusion foundations & 5 \\
+Datasets and benchmark definitions & 5 \\
+Evaluation, calibration and splitting & 3 \\
+\midrule
+Total & 53 \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} Counts are from the 53-paper table kept with this project. A few papers fit more than one theme and are counted under the theme in the table.}
+\end{table}
+
+\section{Review of Related Work}\label{sec:related}
+
+\subsection{ABSA tasks, benchmarks and surveys}
+
+A survey of the field organises ABSA into tasks, methods and challenges, from finding the aspects of a text to extracting the aspect, the opinion and the sentiment together \parencite{zhang2023survey}. The first shared tasks on aspect-based sentiment analysis were run in the SemEval workshops of 2014, 2015 and 2016 \parencite{pontiki2014semeval,pontiki2015semeval,pontiki2016semeval}, and they fixed the benchmark settings that many later papers use. MAMS was built because most sentences in the older benchmarks have a single aspect or one sentiment, so a model can succeed without separating the aspects. In MAMS every sentence has at least two aspects with different sentiments \parencite{jiang2019challenge}. This is the same concern as the mixed-polarity reviews in our data (Chapter~\ref{ch:intro} and Section~\ref{sec:mixed}).
+
+Later work moved to richer outputs. Quadruple tasks extract the aspect category, the aspect term, the opinion and the sentiment together, including cases where the aspect or the opinion is implicit \parencite{cai2021aspectcategoryopinionsentiment}, and one approach treats the quadruple prediction as paraphrase generation \parencite{zhang2021aspect}. Reviews of the field cover its domains, methods and trends \parencite{hua2024systematic}, the available datasets \parencite{chebolu2023review} and aspect category detection in particular \parencite{chebolu2023survey}. Aspect category detection is the first step of the task used here. Explainability of transformer-based ABSA models has been studied as well \parencite{perikos2024explainable}.
+
+Our task is narrower than the quadruple tasks. The categories are fixed, the sentiment is binary, and no text spans are extracted. The difficulty comes from the uneven categories and the small data, not from the output format.
+
+\subsection{Pre-trained encoders for ABSA}
+
+BERT showed that one pre-trained bidirectional model can be fine-tuned for many language tasks \parencite{devlin2019bert}. For ABSA, a common use is to turn the task into a sentence-pair classification: the aspect is written as an auxiliary sentence and paired with the review \parencite{sun2019bert}. Our pilot uses the same idea, with the aspect name as the first text of the pair (Chapter~\ref{ch:method}). Other work post-trains BERT on review text so that it adapts to the review domain \parencite{xu2019bert}.
+
+RoBERTa keeps the BERT architecture but changes the pre-training recipe \parencite{liu2019roberta}. It has been used for aspect-category sentiment analysis \parencite{liao2021improved}, and it is the best model among those compared in the dataset paper that we use \parencite{davoodi2026aspectbased}. DeBERTa changes the attention mechanism by keeping content and position apart \parencite{he2020deberta}, and DeBERTa-v3 changes the pre-training objective to replaced token detection \parencite{he2021debertav3} (see Chapter~\ref{ch:prelim}). DeBERTa has been used in ABSA in a hybrid approach called Instruct-DeBERTa. It is a pipeline of two existing models: InstructABSA extracts the aspect terms and DeBERTa-v3-base-absa-v1 classifies the sentiment of each term, and it is tested on the SemEval-2014 restaurant and laptop datasets \parencite{jayakody2024instructdeberta}. It is a hybrid of two models run in sequence, not a fusion of two encoders. A comparative study by an overlapping group of authors tests LLaMA~2 with QLoRA, SetFit sentence-transformer combinations and FAST LSA on the same two datasets. It reports FAST LSA as best, with 87.6\% and 82.6\% accuracy \parencite{jayakody2024aspectbased}. Its table of earlier results lists LSA+DeBERTa-v3-Large at 90.33\% and 86.21\% accuracy. The two papers share authors and methods, so we count them as closely related work, not as independent evidence.
+
+Other approaches use the structure of the sentence or generate the answer as text. Graph networks over the dependency tree or over category relations are one line \parencite{wang2020relational,li2021dual,cai2020aspectcategory}. Casting aspect category sentiment analysis as text generation is another \parencite{liu2021aspect}. Weakly supervised learning has also been used for aspect category learning and sentiment analysis \parencite{subbaiah2024aspect}. These approaches change the model structure. Our study keeps the structure simple, a pre-trained encoder with a classification head, and changes the encoder, the loss and the fusion one at a time.
+
+\subsection{E-commerce review studies}
+
+The dataset used here comes from \textcite{davoodi2026aspectbased}. They collected Trustpilot reviews of five fashion and lifestyle shops, labelled 14 aspect categories with a positive or negative polarity, and kept 2{,}782 reviews after removing non-English reviews and reviews with no aspect. The labelling was done by humans: two of the authors annotated the reviews independently and settled differences by discussion. They compared an LSTM and four pre-trained models (BERT, DistilBERT, XLNet and RoBERTa) and found that RoBERTa was best, with a weighted F1 score of 92.53\% on the validation set. DeBERTa is not among the models they compared, so this paper does not answer whether DeBERTa-v3 is better. Their companion paper presents a multi-model approach to automating customer feedback analysis \parencite{davoodi2026automating}.
+
+Other studies of e-commerce reviews use a range of models. A hybrid deep-learning model for product sentiment \parencite{rana2025hybrid}, a joint model of sentiment and user profiles \parencite{bai2026joint} and a study of product sentiment and aspects \parencite{praveen2025ecommerce} work with product reviews. A framework for Bangla reviews adds explainability and cross-domain transfer \parencite{islam2025banglasentnet}, and a retail corpus has been built for ABSA with large language models \parencite{silcenco2025retailcorpus}.
+
+Two studies are closest to ours in method. The first is the pipeline of \textcite{tian2020pipeline} for Home Depot reviews. It finds aspects with rules and clustering, and classifies sentiment with an LSTM-based baseline and with RoBERTa. Their best model, a gated RoBERTa, uses a sigmoid gate to control how much product-category information is passed to the classifier together with the RoBERTa output. This is a gate between a text vector and a side input, not between two text encoders. Their sentiment has three classes (positive, negative and neutral), unlike our two. The second is the study of \textcite{moushi2026multiaspect}, which applies DeBERTa-v3 encoders with aspect attention to multi-aspect sentiment classification of Amazon reviews. It uses about 30{,}000 Amazon reviews from 2015 to 2022 (4{,}500 in the test set) and three aspect categories derived from the review text (Product \& Value, Delivery \& Fulfillment, Service \& Usability), each with three sentiment classes. The model joins DeBERTa-v3 embeddings, a bidirectional recurrent layer and aspect-specific additive attention, and is trained with the sum of three cross-entropy losses, one per aspect. The best variant (with a Bi-GRU) reached an accuracy of 0.737 and a macro F1 of 0.757 on the test set. RoBERTa was not trained on their data; it appears only in a table of results reported in the literature on SemEval-2014. Focal loss and class-weighted cross-entropy are mentioned only as future work. The study differs from ours in having three broad aspects, three sentiment classes and no focus on rare aspects.
+
+\subsection{Class imbalance and focal loss}
+
+Focal loss was proposed for object detection, where easy background examples overwhelm the few hard ones. It multiplies the cross-entropy of each example by $(1-p_t)^\gamma$, so that examples the model already gets right count for less \parencite{lin2017focal}. It has since been used on text. \textcite{kesanam2025nitkvital} fine-tuned RoBERTa with focal loss for multi-label emotion detection in SemEval-2025 Task 11 and report that this was their best system, with a macro F1 of 0.7563. \textcite{jambulkar2025arcturus} used DeBERTa-v3-base with focal loss ($\gamma=2$) and class weights set inversely to class frequency for subjectivity detection in news, where the system ranked 6th of 23 teams for English with an F1 of 0.75. \textcite{syed2026duluth} used DeBERTa-v3-base with focal loss ($\gamma=2$, inverse-frequency class weights), layer-wise learning-rate decay and synthetic training data written by large language models to classify the clarity of answers in political interviews (SemEval-2026 Task 6). It reached a macro F1 of 0.76 on the evaluation set and placed 8th of 40 teams. The authors compared DeBERTa-v3 with DistilBERT, BERT and a political-domain DeBERTa, not with RoBERTa, and they did not combine two encoders. \textcite{feng2023aspectlevel} proposed PConvBERT and PConvRoBERTa for aspect-level sentiment classification, which fuse local context and global context and apply focal loss ``to alleviate the impact of unbalanced sample distribution''. Focal loss with RoBERTa or DeBERTa is therefore not new, and we do not claim that it is.
+
+There are other ways to handle uneven classes. Class-balanced loss re-weights each class by its effective number of samples \parencite{cui2019classbalanced}. For multi-label data, asymmetric loss treats positive and negative labels differently, because the negatives vastly outnumber the positives \parencite{ridnik2021asymmetric}, and distribution-balanced loss addresses the long tail of the label distribution \parencite{wu2020distributionbalanced}. Methods for long-tailed multi-label text classification have been compared by \textcite{huang2021balancing}. In ABSA, one study combines hybrid sampling with stance detection in a multi-task model \parencite{waheeb2024multitask}, and another uses hybrid sampling at inference time \parencite{bao2025exploring}. The weighting rule that we use with focal loss (Section~\ref{sec:prelim-loss}) is our own proposal. It reduces the weight of the negative examples of rare aspects, which is related in spirit to asymmetric loss. We have not tested whether it differs from asymmetric loss or from class-weighted cross-entropy in practice. Those comparisons are part of the plan.
+
+\subsection{Fusion and ensembles}
+
+A gated unit learns how much of each input to use. It was introduced for multimodal fusion, where a gate decides how much each modality contributes to the combined representation \parencite{arevalo2017gated}. The gated RoBERTa of \textcite{tian2020pipeline} applies the idea to category information, as described above. The gated hybrid in this study applies it to the sentence vectors of two text encoders, RoBERTa and DeBERTa-v3 (Chapter~\ref{ch:prelim}). Ensembles that average the outputs of several models are a simpler way to combine encoders, and they are included in the plan as controls so that any gain of the hybrid can be separated from the gain of using two models. We did not find a paper that ensembles RoBERTa and DeBERTa, or a SemEval-2025 Task 10 system that uses DeBERTa with focal loss; the one SemEval-2026 Task 6 system we found is described above \parencite{syed2026duluth}. 
+
+\subsection{Large language models and generative ABSA}
+
+A growing line of work uses large language models for ABSA. It includes data annotation and synthetic data \parencite{neveditsin2025annotation}, review combination and pseudo-tokens for quadruple prediction \parencite{chen2025review}, error comparison optimisation for large language models \parencite{wang2025error}, data augmentation for cross-lingual ABSA \parencite{smid2025laca} and distillation of large models into smaller ones for quadruple prediction \parencite{ventirozos2025aspectsentiment}. These methods can be very strong, but they need larger models or paid services. This study is limited to base-size encoders on a laptop GPU (Chapter~\ref{ch:problem}), so large language models are outside its scope. They are relevant to the plan to expand the data, since language-model-assisted labels are one of the conditions compared in RQ6.
+
+\subsection{Evaluation, calibration and data splitting}
+
+A model can be accurate and still give probabilities that cannot be trusted. \textcite{guo2017calibration} showed that modern neural networks tend to be over-confident and measured this with the expected calibration error. \textcite{mukhoti2020calibrating} studied how focal loss affects calibration. This matters here because our pilot loss curves rise at the end of training while accuracy does not fall (Section~\ref{sec:results}), and because we plan to tune thresholds. For multi-label data, ordinary stratified splits are not enough, because each review has several labels. Iterative stratification was proposed to keep the label distribution of each fold close to that of the whole data \parencite{sechidis2011stratification}. The pilot grouped the folds by review and stratified on polarity. The full multi-label study will need a split that does both.
+
+\section{Research Gap}\label{sec:gap}
+
+Table~\ref{tab:closest} lists the studies closest to this one and what we found in them. ``n.c.'' means that we have not checked it.
+
+\begin{table}[!htb]
+\caption{Closest studies and what they report}\label{tab:closest}
+{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.6cm} p{2.9cm} p{2.5cm} p{2.5cm} p{2.0cm}@{}}
+\toprule
+Study & Task and data & Encoders & Imbalance handling & Fusion \\
+\midrule
+\textcite{davoodi2026aspectbased} & 14 aspects, polarity, Trustpilot (our data) & LSTM, BERT, DistilBERT, XLNet, RoBERTa & n.c. & n.c. \\
+\textcite{tian2020pipeline} & Aspects and 3-class sentiment, Home Depot & LSTM, RoBERTa & n.c. & Gate between category and RoBERTa vector \\
+\textcite{feng2023aspectlevel} & Aspect-level sentiment, public datasets & BERT, RoBERTa with local context & Focal loss & Local and global features \\
+\textcite{kesanam2025nitkvital} & Multi-label emotion detection & RoBERTa & Focal loss & None \\
+\textcite{jambulkar2025arcturus} & Subjectivity detection, news & DeBERTa-v3-base & Focal loss, class weights & None \\
+\textcite{syed2026duluth} & Answer clarity, political interviews & DeBERTa-v3-base & Focal loss, class weights, synthetic data & None \\
+\textcite{moushi2026multiaspect} & 3 aspects, 3-class sentiment, Amazon & DeBERTa-v3 with Bi-GRU & Cross-entropy only & Aspect attention \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\singlespacing\footnotesize\textit{Note.} Entries come from the abstracts or the first pages of the papers, and for \textcite{moushi2026multiaspect} also from its methods and results.}
+\end{table}
+
+From the search so far, we draw the following gaps. They are statements about what we found, and they depend on the search record in Table~\ref{tab:search}.
+
+\begin{enumerate}[leftmargin=1.5cm,itemsep=3pt]
+  \item \textbf{No DeBERTa on this dataset.} The paper that introduced the dataset compared five models, and RoBERTa was the best, but DeBERTa was not among them \parencite{davoodi2026aspectbased}. We found no comparison of RoBERTa and DeBERTa-v3 on it. This is the basis of RQ1 and H1.
+  \item \textbf{Focal loss is known, but not tested for rare e-commerce aspects.} Focal loss has been used with RoBERTa and with DeBERTa-v3 on other tasks \parencite{kesanam2025nitkvital,jambulkar2025arcturus,syed2026duluth} and with BERT-based models for aspect-level sentiment \parencite{feng2023aspectlevel}. We did not find a study that compares it with cross-entropy and class-weighted cross-entropy on the rare aspects of fixed-category e-commerce ABSA, with per-aspect results. This is the basis of RQ2 and RQ5.
+  \item \textbf{Gating is known, but between a text vector and a side input.} Learned gates exist \parencite{arevalo2017gated,tian2020pipeline}. We did not find a gate between the sentence vectors of two different text encoders for ABSA, compared against an ensemble, a concatenation and a size-matched ensemble. This is the basis of RQ3 and RQ5. 
+  \item \textbf{Rare aspects are rarely reported on their own.} Overall scores hide rare aspects, as our pilot shows (Section~\ref{sec:results}). A study that reports per-aspect results, uses repeated seeds and a paired bootstrap, and measures calibration would make the comparison more reliable. This is the basis of RQ5 and the evaluation plan.
+  \item \textbf{Stability across time and company.} The dataset covers five shops and 2013 to 2021. Whether a model carries over to another period or another company is a question we did not find tested. This is the basis of RQ6.
+\end{enumerate}
+
+\textbf{What we do not claim.} We do not claim that focal loss or ensembles are new, that DeBERTa-v3 is better than RoBERTa, or that the hybrid works. The pilot gave only first evidence on a simplified task (Chapter~\ref{ch:method}). The claim is narrow: from a limited search, we did not find an earlier study that makes this specific comparison with these controls on this kind of data. A wider search could change it.
