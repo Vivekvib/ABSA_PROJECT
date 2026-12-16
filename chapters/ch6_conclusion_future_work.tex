@@ -36,7 +36,7 @@ The remaining work is divided into six work packages (Table~\ref{tab:plan}). Eac
 \midrule
 WP1 & January & Resolve the Packaging problem (recover the labels or keep 13 aspects). Check the 15 reviews with no aspect. Decide on expanding the data, subject to the licence check. Build the multi-label table. Create grouped, label-stratified splits. Have the test set verified by humans, then freeze it. & Frozen test set, final splits & O1 \\
 WP2 & January-February & Train RoBERTa and DeBERTa-v3 on the full task (presence and polarity) with binary cross-entropy. Use 3 to 5 seeds. Tune thresholds on the validation set only. & Two baselines with per-aspect results & O2 \\
-WP3 & February & Run the focal-loss search on the validation set (27 settings, Section~\ref{sec:prelim-loss}). Train the class-weighted cross-entropy comparator. & Chosen focal settings, comparator & O3 \\
+WP3 & February & Run the focal-loss search on the validation set (27 settings). Train the class-weighted cross-entropy comparator. & Chosen focal settings, comparator & O3 \\
 WP4 & February-March & Build and train the gated hybrid. Build the controls: probability ensemble, concatenation, size-matched ensemble. & Four more models & O4 \\
 WP5 & March & Paired bootstrap, calibration, parameter counts and latency, error analysis, and tests across time and company if the data allow. Build a small demonstration. & Final tables, demo & O5 \\
 WP6 & March-April & Write the final dissertation, the joint comparison with the partner's report, the presentation and the video. Prepare for the viva. & Final documents & All \\
@@ -57,7 +57,7 @@ WP6 & March-April & Write the final dissertation, the joint comparison with the 
   \item \textbf{End of WP4: does the hybrid train and fit?} The hybrid holds two encoders at once, about 309 million parameters (published figures), and may not fit on a 6~GB GPU with the pilot settings. If it does not, the options are a smaller batch with gradient accumulation, a shorter maximum length, or freezing the lower layers of the encoders. The chosen option is applied to all models of the comparison where possible and is reported.
 \end{enumerate}
 
-\textbf{Fallback order.} If time runs short, the proposed order of reductions is: (1) fewer seeds, from 5 to 3; (2) the demonstration is made smaller; (3) the tests across time and company (RQ6) are shortened; (4) the concatenation control is dropped. The core $3\times2$ design is not reduced without the supervisor's agreement. 
+\textbf{Fallback order.} If time runs short, the proposed order of reductions is: (1) fewer seeds, from 5 to 3; (2) the demonstration is made smaller; (3) the tests across time and company are shortened; (4) the concatenation control is dropped. The core $3\times2$ design is not reduced without the supervisor's agreement. 
 \section{Risks}
 
 Table~\ref{tab:risks} lists the main risks and what will be done about them.

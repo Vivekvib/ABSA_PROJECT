@@ -39,9 +39,9 @@ The problem addressed in this project is how the choice of encoder (RoBERTa, DeB
 \section{Objectives}
 
 
-The project has two objectives. Which are mentioned below. 
+This part of the project has two objectives. 
 \begin{enumerate}
-    \item \textbf{O1:} Build and audit a labelled review dataset (13--14 aspects) with a human-verified test set.
+    \item \textbf{O1:} Audit the published labelled review dataset (13 aspects after excluding Packaging) and build the aspect--review pairs used in the pilot.
 
     \item \textbf{O2:} Establish RoBERTa and DeBERTa-v3 baselines under identical settings.
 \end{enumerate}
@@ -82,7 +82,7 @@ The hypotheses were stated before the experiments, and negative results will be 
 
 \medskip\noindent\textbf{H3.} The gated hybrid beats both single encoders and the probability ensemble of RoBERTa and DeBERTa-v3. \\
 \textbf{H$_0$3.} The hybrid's macro-F1 is not higher than that of the best of RoBERTa, DeBERTa-v3 and their ensemble. \\
-\emph{Decision rule.} The hybrid is compared with each of the three, and H3 is supported only if the 95\% interval of $\Delta$ lies entirely above zero in all three comparisons. The size-matched ensemble and the concatenation model are used to explain any gain (RQ5). \\
+\emph{Decision rule.} The hybrid is compared with each of the three, and H3 is supported only if the 95\% interval of $\Delta$ lies entirely above zero in all three comparisons. The size-matched ensemble and the concatenation model are used to explain any gain in the full study. \\
 \emph{Status.} Untested.
 
 \medskip\noindent\textbf{H4.} The hybrid with focal loss is the best model overall. \\
