@@ -114,28 +114,39 @@ A model can be accurate and still give probabilities that cannot be trusted. \te
 Table~\ref{tab:closest} lists the studies closest to this one and what we found in them. ``n.c.'' means that we have not checked it.
 
 \begin{table}[!htb]
-\caption{Closest studies and what they report}\label{tab:closest}
-{\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{2.6cm} p{2.9cm} p{2.5cm} p{2.5cm} p{2.0cm}@{}}
+\caption{Closest studies and what they report}
+\label{tab:closest}
+
+{\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}p{3.5cm} p{3.5cm} p{4.5cm}@{}}
 \toprule
-Study & Task and data & Encoders & Imbalance handling & Fusion \\
+Study & Task and data & Encoders \\
 \midrule
-\textcite{davoodi2026aspectbased} & 14 aspects, polarity, Trustpilot (our data) & LSTM, BERT, DistilBERT, XLNet, RoBERTa & n.c. & n.c. \\
-\textcite{tian2020pipeline} & Aspects and 3-class sentiment, Home Depot & LSTM, RoBERTa & n.c. & Gate between category and RoBERTa vector \\
-\textcite{feng2023aspectlevel} & Aspect-level sentiment, public datasets & BERT, RoBERTa with local context & Focal loss & Local and global features \\
-\textcite{kesanam2025nitkvital} & Multi-label emotion detection & RoBERTa & Focal loss & None \\
-\textcite{jambulkar2025arcturus} & Subjectivity detection, news & DeBERTa-v3-base & Focal loss, class weights & None \\
-\textcite{syed2026duluth} & Answer clarity, political interviews & DeBERTa-v3-base & Focal loss, class weights, synthetic data & None \\
-\textcite{moushi2026multiaspect} & 3 aspects, 3-class sentiment, Amazon & DeBERTa-v3 with Bi-GRU & Cross-entropy only & Aspect attention \\
+\textcite{davoodi2026aspectbased} & 14 aspects, polarity, Trustpilot (our data) & LSTM, BERT, DistilBERT, XLNet, RoBERTa \\
+\textcite{tian2020pipeline} & Aspects and 3-class sentiment, Home Depot & LSTM, RoBERTa \\
+\textcite{feng2023aspectlevel} & Aspect-level sentiment, public datasets & BERT, RoBERTa with local context \\
+\textcite{kesanam2025nitkvital} & Multi-label emotion detection & RoBERTa \\
+\textcite{jambulkar2025arcturus} & Subjectivity detection, news & DeBERTa-v3-base \\
+\textcite{syed2026duluth} & Answer clarity, political interviews & DeBERTa-v3-base \\
+\textcite{moushi2026multiaspect} & 3 aspects, 3-class sentiment, Amazon & DeBERTa-v3 with Bi-GRU \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
+}
 
 \smallskip
-{\singlespacing\footnotesize\textit{Note.} Entries come from the abstracts or the first pages of the papers, and for \textcite{moushi2026multiaspect} also from its methods and results.}
+
+{\singlespacing
+\footnotesize
+\textit{Note.} Entries come from the abstracts or the first pages of the papers, and for \textcite{moushi2026multiaspect} also from its methods and results.
+}
+
 \end{table}
 
 From the search so far, we draw the following gaps. They are statements about what we found, and they depend on the search record in Table~\ref{tab:search}.
-
 \begin{enumerate}[leftmargin=1.5cm,itemsep=3pt]
   \item \textbf{No DeBERTa on this dataset.} The paper that introduced the dataset compared five models, and RoBERTa was the best, but DeBERTa was not among them \parencite{davoodi2026aspectbased}. We found no comparison of RoBERTa and DeBERTa-v3 on it. This is the basis of RQ1 and H1.
   \item \textbf{Focal loss is known, but not tested for rare e-commerce aspects.} Focal loss has been used with RoBERTa and with DeBERTa-v3 on other tasks \parencite{kesanam2025nitkvital,jambulkar2025arcturus,syed2026duluth} and with BERT-based models for aspect-level sentiment \parencite{feng2023aspectlevel}. We did not find a study that compares it with cross-entropy and class-weighted cross-entropy on the rare aspects of fixed-category e-commerce ABSA, with per-aspect results. This is the basis of RQ2 and RQ5.

@@ -16,15 +16,14 @@ Our own pilot study gives a first reason to look more closely. On a simplified v
 
 Let a review be a piece of text $x$, and let there be $K$ fixed aspect categories. For every aspect $k$, the system must predict a presence label $y_k\in\{0,1\}$. For every aspect with $y_k=1$, it must also predict a polarity $s_k\in\{\text{positive},\text{negative}\}$. The polarity of an absent aspect is undefined. In the data currently used, $K=13$ (Packaging is excluded because its labels are corrupted; $K=14$ if it is recovered). The formal notation is given in Chapter~\ref{ch:prelim}.
 
-The problem addressed in this project is how the choice of encoder (RoBERTa, DeBERTa-v3 or a gated hybrid of the two) and of training loss (binary cross-entropy or focal loss) affects performance on this task, especially on the aspects with few training examples. The project also asks how much of any improvement comes from the method itself rather than from extra parameters, from ensembling, or from simple class weighting. This statement follows from the gap identified in Chapter~\ref{ch:lit}.
+The problem addressed in this project is how the choice of encoder (RoBERTa, DeBERTa-v3) affects performance on this task, especially on the aspects with few training examples. The project also asks how much of any improvement comes from the method itself rather than from extra parameters, from ensembling, or from simple class weighting. This statement follows from the gap identified in Chapter~\ref{ch:lit}.
 
 \section{Scope of the Research}
 
 \textbf{In scope.}
 \begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
   \item English-language Trustpilot reviews of fashion shops from the dataset of \textcite{davoodi2026aspectbased}, with a fixed list of aspect categories and binary polarity.
-  \item Two pre-trained encoders, RoBERTa and DeBERTa-v3, in their base sizes, and a gated hybrid built from both.
-  \item Two training losses (binary cross-entropy and focal loss), the controls listed in Chapter~\ref{ch:intro}, and per-aspect evaluation with significance testing.
+  \item Two pre-trained encoders, RoBERTa and DeBERTa-v3, in their base sizes.
   \item In Semester VII: the literature review, the research design and the pilot study on a simplified task. In Semester VIII: the full multi-label experiments.
 \end{itemize}
 
@@ -36,55 +35,29 @@ The problem addressed in this project is how the choice of encoder (RoBERTa, DeB
   \item Synthetic data generation as a core method.
 \end{itemize}
 
-\textbf{Justification.} The boundaries keep the study small enough for two students working over two semesters on a single laptop GPU with 6~GB of memory, and keep every comparison controlled: the same data, the same splits, and one change at a time. The broad title leaves room to adjust the scope if some of the planned work cannot be finished. An expansion of the labelled data is under consideration to address the small size of the current dataset, but it depends on licence and labelling checks and has not been decided.
 
 \section{Objectives}
 
 
-The project has five objectives. Table~\ref{tab:objectives} gives their status at the end of Semester VII.
+The project has two objectives. Which are mentioned below. 
+\begin{enumerate}
+    \item \textbf{O1:} Build and audit a labelled review dataset (13--14 aspects) with a human-verified test set.
 
-\begin{table}[!htb]
-\caption{Objectives and their status at the end of Semester VII}\label{tab:objectives}
-{\singlespacing\small\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}l p{7.2cm} p{4.2cm}@{}}
-\toprule
- & Objective & Status \\
-\midrule
-O1 & Build and audit a labelled review dataset (13--14 aspects) with a human-verified test set. & Audit done, including the Packaging problem. Expansion and human-verified test set planned. \\
-O2 & Establish RoBERTa and DeBERTa-v3 baselines under identical settings. & Pilot on the simplified task done. Multi-label baselines planned. \\
-O3 & Test focal loss against cross-entropy and class-weighted cross-entropy on rare aspects. & Planned. \\
-O4 & Design and evaluate the gated hybrid against the single encoders and the ensemble controls. & Design defined. Evaluation planned. \\
-O5 & Evaluate rigorously and build a small demonstration. & Planned. \\
-\bottomrule
-\end{tabular}}
-\end{table}
+    \item \textbf{O2:} Establish RoBERTa and DeBERTa-v3 baselines under identical settings.
+\end{enumerate}
 
 \section{Research Questions}
 
-Each research question is linked to an objective and, where one exists, to a hypothesis (Table~\ref{tab:rq}).
-
-\begin{table}[!htb]
-\caption{Research questions, objectives and hypotheses}\label{tab:rq}
-{\singlespacing\small\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}l p{7.3cm} l l@{}}
-\toprule
- & Research question & Objective & Hypothesis \\
-\midrule
-RQ1 & Does DeBERTa-v3 perform better than RoBERTa, especially on rare aspects? & O2 & H1 \\
-RQ2 & Does focal loss help rare aspects without hurting common ones? & O3 & H2 \\
-RQ3 & Does the gated hybrid beat both single encoders and a plain ensemble? & O4 & H3 \\
-RQ4 & Is the hybrid with focal loss the best model overall? & O3, O4 & H4 \\
-RQ5 & How much of any gain comes from the method, and how much from extra parameters, ensembling or class weights? & O3, O4, O5 & --- \\
-RQ6 & Do the results hold under a change of time period, a change of company, and human-verified versus language-model-assisted labels? & O1, O5 & --- \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
+\begin{enumerate}[leftmargin=1.5cm,itemsep=3pt]
+  \item[\textbf{RQ1.}] Which model is more accurate at telling whether a customer's opinion about one aspect (such as price or delivery) is positive or negative: DeBERTa-v3 or RoBERTa? Is the result the same in all four test rounds?
+  \item[\textbf{RQ2.}] For which aspects do the two models give different results? Does the gap get bigger when customers rarely say something negative about that aspect?
+  \item[\textbf{RQ3.}] How well does each model do when one review has both good and bad opinions, compared with reviews that are all good, all bad, or about one aspect only?
+\end{enumerate}
 \section{Hypotheses and Operational Definitions}
 
 \subsection{Variables and definitions}\label{sec:hyp-defs}
 
-The independent variables are the encoder (RoBERTa, DeBERTa-v3, hybrid) and the loss (binary cross-entropy, focal). The dependent variables are measured on the final test set, which uses human-verified labels only.
+The independent variables are the encoder (RoBERTa \& DeBERTa-v3). The dependent variables are the metrics defined below. The definitions are operational: they specify how the metrics are computed from the model outputs and the human labels.
 \begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
   \item \textbf{Primary metric:} macro-F1 on aspect presence, the unweighted mean over aspects of the F1 score of the presence label.
   \item \textbf{Rare aspects:} the aspects with the fewest training positives. An aspect with fewer than about 30 human-verified test positives is flagged, because its scores are unreliable.

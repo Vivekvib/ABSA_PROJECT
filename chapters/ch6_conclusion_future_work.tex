@@ -6,7 +6,7 @@ This chapter sums up what Semester VII has produced, says what the results do an
 
 \section{Summary of the Work Done}
 
-The project studies aspect-based sentiment analysis of e-commerce reviews in a fixed-category form: for each review, decide which of 13 aspects are mentioned, and for each mentioned aspect decide whether the sentiment is positive or negative. It compares two pre-trained encoders, RoBERTa and DeBERTa-v3, and a gated hybrid of the two, with binary cross-entropy and focal loss, and with controls that separate the effect of the method from the effect of extra parameters or class weights. This report takes DeBERTa-v3 as its main model.
+The project studies aspect-based sentiment analysis of e-commerce reviews in a fixed-category form: for each review, decide which of 13 aspects are mentioned, and for each mentioned aspect decide whether the sentiment is positive or negative. It compares two pre-trained encoders, RoBERTa and DeBERTa-v3, with controls that separate the effect of the method from the effect of extra parameters or class weights. This report takes DeBERTa-v3 as its main model.
 
 In Semester VII the following was done.
 \begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
@@ -20,37 +20,19 @@ In Semester VII the following was done.
 
 In the pilot, the aspect is given to the model, so it only decides the polarity. With one seed, DeBERTa-v3 reached an accuracy of $97.89\pm0.27$ and RoBERTa $96.02\pm0.54$, and DeBERTa-v3 was higher in all four folds. The difference was largest on aspects with rare negatives (for example, the negative recall on Pricing was 79.6\% against 49.0\%) and on the 274 reviews with mixed polarity (91.6\% against 83.7\%). The evaluation loss of RoBERTa ended above its minimum by a larger margin than that of DeBERTa-v3.
 
-These results are first evidence, not a conclusion. They come from a simplified task, one seed and the folds of a single run, with no separate validation set and no significance test. They say nothing about presence detection, focal loss or the hybrid. Table~\ref{tab:status} gives the status of each hypothesis.
-
-\begin{table}[!htb]
-\caption{Status of the hypotheses at the end of Semester VII}\label{tab:status}
-{\singlespacing\small\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}l p{5.2cm} p{5.2cm}@{}}
-\toprule
- & Claim & Status \\
-\midrule
-H1 & DeBERTa-v3 is at least as good as RoBERTa & First supporting evidence on the simplified task (one seed). Not tested on the full task. \\
-H2 & Focal loss helps rare aspects without hurting common ones & Untested. \\
-H3 & The gated hybrid beats both encoders and their ensemble & Untested. \\
-H4 & The hybrid with focal loss is the best model overall & Untested. \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
+These results are first evidence, not a conclusion. They come from a simplified task, one seed and the folds of a single run, with no separate validation set and no significance test. They say nothing about presence detection, focal loss or the hybrid. 
 \section{Limitations of the Present Work}
 
 The main limits are described in Section~\ref{sec:results} and in the section on limitations of Chapter~\ref{ch:method}. In short: the pilot is a simplified task with a single seed; the data are small and the rare aspects have few negative examples; the labels have not been checked by us apart from the Packaging audit; the number of aspects is 13, not 14; and the report is based on one dataset of five fashion shops. Several details of the final design are also still open: the polarity-loss normalisation, the pooling method, the rare-aspect precision level, the gate size and the number of calibration bins.
 
 \section{Plan for Semester VIII}
 
-The remaining work is divided into six work packages (Table~\ref{tab:plan}). Each maps to one or more of the objectives of Table~\ref{tab:objectives}. The packages are in order, but the writing runs alongside them.
+The remaining work is divided into six work packages (Table~\ref{tab:plan}). Each maps to one or more of the objectives. The packages are in order, but the writing runs alongside them.
 
 \begin{table}[!htb]
 \caption{Work packages for Semester VIII (proposed)}\label{tab:plan}
 {\singlespacing\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}l l p{5.9cm} p{2.7cm} l@{}}
-\toprule
- & Time & Main tasks & Output & Objective \\
 \midrule
 WP1 & January & Resolve the Packaging problem (recover the labels or keep 13 aspects). Check the 15 reviews with no aspect. Decide on expanding the data, subject to the licence check. Build the multi-label table. Create grouped, label-stratified splits. Have the test set verified by humans, then freeze it. & Frozen test set, final splits & O1 \\
 WP2 & January-February & Train RoBERTa and DeBERTa-v3 on the full task (presence and polarity) with binary cross-entropy. Use 3 to 5 seeds. Tune thresholds on the validation set only. & Two baselines with per-aspect results & O2 \\
@@ -104,7 +86,7 @@ Overlap between the two reports & Agree with the supervisor on how shared materi
 The two students share the data, the splits and the settings so that the comparison is fair. This report takes DeBERTa-v3 as its main model, and the partner's report takes RoBERTa. The joint comparison of the two sets of results is written together at the end (Section~\ref{sec:results}). 
 \section{Proposed Chapters of the Final Dissertation}
 
-DU asks for a tentative chapterisation. Table~\ref{tab:chapters} keeps the eight-part structure of this report, so that the numbering stays the same and the Semester VII text can be reused. The new work is added mainly to Chapter~\ref{ch:method}, in line with the college sample, where results are part of the methodology chapter.
+Table~\ref{tab:chapters} keeps the eight-part structure of this report, so that the numbering stays the same and the Semester VII text can be reused. The new work is added mainly to Chapter~\ref{ch:method}, where results are part of the methodology chapter.
 
 \begin{table}[!htb]
 \caption{Proposed chapters of the final dissertation}\label{tab:chapters}
