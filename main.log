@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.23)  16 DEC 2026 16:46
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.23)  20 DEC 2026 14:31
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1059,25 +1059,25 @@ Chapter 1.
 Chapter 2.
 [5
 
-] [6] [7] [8]) (./chapters/ch3_notations_preliminaries.tex [9]
+] [6] [7]) (./chapters/ch3_notations_preliminaries.tex [8]
 Chapter 3.
-[10
+[9
 
 ]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [11]) (./chapters/ch4_literature_review.tex [12]
+ [10]) (./chapters/ch4_literature_review.tex [11]
 Chapter 4.
-[13
+[12
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 65--66
 []\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Counts are from the 53-paper table kept with this project. A few papers fit more than one
  []
 
-[14] [15] [16] [17] [18]
+[13] [14] [15] [16] [17]
 Underfull \hbox (badness 10000) in paragraph at lines 129--129
 []|\TU/TeXGyreTermes(0)/m/n/10 Davoodi, Mezei, &
  []
@@ -1132,16 +1132,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 144--146
 []\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Entries come from the abstracts or the first pages of the papers, and for Moushi et al.
  []
 
-[19] [20]) (./chapters/ch5_methodology.tex [21]
+[18] [19]) (./chapters/ch5_methodology.tex [20]
 Chapter 5.
-[22
+[21
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 59--60
 []\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Computed from \TU/lmtt/m/n/10 per_aspect_report.csv\TU/TeXGyreTermes(0)/m/n/10 . Pairs are (aspect, review) combinations in
  []
 
-[23]
+[22]
 Underfull \hbox (badness 1019) in paragraph at lines 71--75
 \TU/TeXGyreTermes(0)/m/n/12 (CUDA 13.2) on the local laptop environment, and PyTorch 
  []
@@ -1151,7 +1151,7 @@ Overfull \hbox (31.61235pt too wide) in paragraph at lines 71--75
 \TU/TeXGyreTermes(0)/m/n/12 mixed precision (fp16), enabled through \TU/lmtt/m/n/12 TrainingArguments(fp16=True)\TU/TeXGyreTermes(0)/m/n/12 .  
  []
 
-[24]
+[23]
 Underfull \hbox (badness 1014) in paragraph at lines 86--92
 []\TU/TeXGyreTermes(0)/b/n/12 Local hardware: \TU/TeXGyreTermes(0)/m/n/12 all local runs were performed on a laptop 
  []
@@ -1196,14 +1196,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 113--114
 []|\TU/TeXGyreTermes(0)/m/n/10.95 Accuracy, F1 and recall of the negative class for each
  []
 
-[25]
+[24]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 123.
- [26]
+ [25]
 Underfull \hbox (badness 10000) in paragraph at lines 187--188
 \TU/TeXGyreTermes(0)/m/n/10 in the saved curves. The optimiser and the learning-rate schedule are not set in the script, so
  []
 
-[27]
+[26]
 Underfull \hbox (badness 10000) in paragraph at lines 217--218
 []\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Values after the last epoch. SD is the population standard deviation over the 4 folds (the
  []
@@ -1213,7 +1213,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 217--218
 \TU/TeXGyreTermes(0)/m/n/10 value stored in \TU/lmtt/m/n/10 results.json\TU/TeXGyreTermes(0)/m/n/10 ); the sample standard deviation would be about 15% larger.
  []
 
-[28]
+[27]
 Underfull \hbox (badness 10000) in paragraph at lines 252--253
 []\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 RoB. = RoBERTa, DeB. = DeBERTa-v3, Diff. = DeBERTa-v3 minus RoBERTa. Ma-
  []
@@ -1238,20 +1238,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 277--278
 \TU/TeXGyreTermes(0)/m/n/10 positive and one negative aspect. Computed from \TU/lmtt/m/n/10 predictions.csv \TU/TeXGyreTermes(0)/m/n/10 of both models (same
  []
 
-[29]
+[28]
 Overfull \vbox (4.3489pt too high) has occurred while \output is active []
 
- [30]
+ [29]
 File: figures/val_loss_curves.pdf Graphic file (type pdf)
 <use figures/val_loss_curves.pdf>
- [31]
+ [30]
 Underfull \hbox (badness 1466) in paragraph at lines 307--308
 []\TU/TeXGyreTermes(0)/m/it/12 Cost. \TU/lmtt/m/n/12 roberta-base \TU/TeXGyreTermes(0)/m/n/12 has about 125 million parameters and 
  []
 
-[32] [33]) (./chapters/ch6_conclusion_future_work.tex [34] [35]
+[31] [32]) (./chapters/ch6_conclusion_future_work.tex [33] [34]
 Chapter 6.
-[36
+[35
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 37--37
@@ -1378,7 +1378,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 47--48
 \TU/TeXGyreTermes(0)/m/n/10 model on the 6 GB GPU has not been measured for the full task, so the months are an estimate
  []
 
-[37] [38]
+[36] [37]
 Underfull \hbox (badness 10000) in paragraph at lines 72--72
 []|\TU/TeXGyreTermes(0)/m/n/10.95 Rare aspects have too few
  []
@@ -1553,16 +1553,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 105--106
 \TU/TeXGyreTermes(0)/m/n/10.95 to reproduce the runs, and settings of every
  []
 
-[39]) [40] [41]
+[38]) [39] [40]
 Chapter 7.
 
 Underfull \hbox (badness 1231) in paragraph at lines 141--141
 \TU/TeXGyreTermes(0)/m/it/12 Gated multimodal units for information fusion\TU/TeXGyreTermes(0)/m/n/12 . arXiv. []$[] [] [] [] []  [] 
  []
 
-[42
+[41
 
-] [43] [44]
+] [42] [43]
 Underfull \hbox (badness 1571) in paragraph at lines 141--141
 [][]\TU/TeXGyreTermes(0)/m/n/12 Liao, W., Zeng, B., Yin, X., & Wei, P. (2021). An improved aspect- 
  []
@@ -1577,19 +1577,19 @@ Underfull \hbox (badness 1292) in paragraph at lines 141--141
 \TU/TeXGyreTermes(0)/m/n/12 based on RoBERTa. \TU/TeXGyreTermes(0)/m/it/12 Applied Intelligence\TU/TeXGyreTermes(0)/m/n/12 , \TU/TeXGyreTermes(0)/m/it/12 51\TU/TeXGyreTermes(0)/m/n/12 (6), 3522–3533. 
  []
 
-[45]
+[44]
 Underfull \hbox (badness 1062) in paragraph at lines 141--141
 [][]\TU/TeXGyreTermes(0)/m/n/12 Praveen, M., Vijay, R. R., Shreeram, R. S. A., & Manohar, S. (2025). 
  []
 
-[46] [47] (./chapters/ch8_appendix.tex [48]
+[45] [46] (./chapters/ch8_appendix.tex [47]
 Chapter 8.
 
 Underfull \hbox (badness 10000) in paragraph at lines 76--77
 []\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Figure []1[] shows the same values. The lowest loss of each fold is not always at the last
  []
 
-[49
+[48
 
 ]
 Underfull \hbox (badness 10000) in paragraph at lines 109--110
@@ -1601,7 +1601,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 109--110
 \TU/TeXGyreTermes(0)/m/n/10 v3. Source: \TU/lmtt/m/n/10 per_aspect_report.csv\TU/TeXGyreTermes(0)/m/n/10 . Aspects with 57 to 97 pairs (Payment, Information)
  []
 
-[50] [51]) [52] (./main.aux)
+[49] [50]) [51] (./main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -1615,10 +1615,10 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 Here is how much of TeX's memory you used:
  29121 strings out of 467614
  566456 string characters out of 5421194
- 1773199 words of memory out of 5000000
+ 1773197 words of memory out of 5000000
  58037 multiletter control sequences out of 15000+600000
  636989 words of font info for 104 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  60i,9n,93p,1714b,5481s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (61 pages).
+Output written on main.pdf (60 pages).

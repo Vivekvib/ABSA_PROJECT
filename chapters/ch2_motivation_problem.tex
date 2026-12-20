@@ -68,24 +68,9 @@ The independent variables are the encoder (RoBERTa \& DeBERTa-v3). The dependent
 
 \subsection{Hypotheses}
 
-The hypotheses were stated before the experiments, and negative results will be reported. Write $\Delta$ for the difference in macro-F1 between the two models being compared.
+The hypotheses were stated before the experiments, and negative results will be reported. 
 
 \noindent\textbf{H1.} DeBERTa-v3 is at least as good as RoBERTa. \\
 \textbf{H$_0$1.} DeBERTa-v3 has a lower macro-F1 on aspect presence than RoBERTa ($\Delta<0$). \\
 \emph{Decision rule.} H1 is supported if the 95\% interval of $\Delta$ does not lie entirely below zero. We call DeBERTa-v3 better only if the interval lies entirely above zero. \\
 \emph{Status.} The pilot gives first supporting evidence on the simplified task with one seed. H1 is not yet tested on the full task.
-
-\medskip\noindent\textbf{H2.} Focal loss improves macro-F1 and rare-aspect recall without hurting the common aspects. \\
-\textbf{H$_0$2.} Focal loss does not improve macro-F1 or rare-aspect recall, or it lowers the macro-F1 of the common aspects. \\
-\emph{Decision rule.} For each encoder, compare focal loss with binary cross-entropy. H2 is supported if macro-F1 and rare-aspect recall both increase and the 95\% interval of the change in common-aspect macro-F1 does not lie entirely below zero. \\
-\emph{Status.} Untested.
-
-\medskip\noindent\textbf{H3.} The gated hybrid beats both single encoders and the probability ensemble of RoBERTa and DeBERTa-v3. \\
-\textbf{H$_0$3.} The hybrid's macro-F1 is not higher than that of the best of RoBERTa, DeBERTa-v3 and their ensemble. \\
-\emph{Decision rule.} The hybrid is compared with each of the three, and H3 is supported only if the 95\% interval of $\Delta$ lies entirely above zero in all three comparisons. The size-matched ensemble and the concatenation model are used to explain any gain in the full study. \\
-\emph{Status.} Untested.
-
-\medskip\noindent\textbf{H4.} The hybrid with focal loss is the best model overall. \\
-\textbf{H$_0$4.} The hybrid with focal loss does not have a higher macro-F1 than every other model of the six core models. \\
-\emph{Decision rule.} As for H3, against each of the other five core models. \\
-\emph{Status.} Untested.
