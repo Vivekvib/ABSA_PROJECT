@@ -2,7 +2,7 @@
 
 B.Sc. (Hons) Computer Science, Dyal Singh College, University of Delhi. Semester VII research project (UGCF-2022), December 2026.
 
-- **Author:** Vivek Nishad (23/49017), main model DeBERTa-v3
+- **Author:** Vivek Nishad (23021570062), main model DeBERTa-v3
 - **Project partner:** Bhavya Parashar (23/43077), main model RoBERTa (separate report)
 - **Supervisor:** Prof. Hema Banati
 

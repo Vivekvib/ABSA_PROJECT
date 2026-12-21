@@ -27,7 +27,7 @@ The main limits are described in Section~\ref{sec:results} and in the section on
 
 \section{Plan for Semester VIII}
 
-The remaining work is divided into six work packages (Table~\ref{tab:plan}). Each maps to one or more of the objectives. The packages are in order, but the writing runs alongside them.
+The remaining work is divided into six work packages (Table~\ref{tab:plan}). The packages are in order, but the writing runs alongside them.
 
 \begin{table}[!htb]
 \caption{Work packages for Semester VIII (proposed)}\label{tab:plan}
@@ -74,7 +74,7 @@ Labels contain errors & Human verification of the test set. Report the audit. \\
 The expanded data cannot be used for licence reasons & Continue with the current data and state the limit. \\
 Compute and time limits (6~GB GPU) & Base-size models, fp16, small batches, a fixed run budget, and the fallback order above. \\
 The hybrid does not fit or does not train stably & The options at decision point 4. Report a negative result if the hybrid fails. \\
-Results do not support the hypotheses & The hypotheses and decision rules are written in advance, and negative results are reported. \\
+Results do not support the hypothesis & The hypothesis and decision rule are written in advance, and negative results are reported. \\
 Gains come from extra parameters or class weights, not from the method & The size-matched ensemble, the concatenation model and class-weighted cross-entropy are included as controls. \\
 Overlap between the two reports & Agree with the supervisor on how shared material is written and cited, and check both reports with the plagiarism software. \\
 \bottomrule
@@ -96,11 +96,11 @@ Table~\ref{tab:chapters} keeps the eight-part structure of this report, so that 
  & Chapter & Content in the final version \\
 \midrule
 1 & Introduction & As now, updated with the final results and contributions. \\
-2 & Motivation and Problem Definition & As now, with the final objectives, research questions and hypotheses. \\
+2 & Motivation and Problem Definition & As now, with the final objectives, research questions and hypothesis. \\
 3 & Notations and Preliminaries & As now, with the open design choices fixed (pooling, gate size, polarity loss, calibration bins). \\
 4 & Literature Review & As now, with the completed search record and the papers still to be added. \\
 5 & Methodology & Dataset after the audit, the final splits, tools and code, and the results of all experiments: pilot, baselines, focal loss, hybrid, controls, bootstrap, calibration and cost. The joint comparison with the partner's report. Limitations, ethics and practical points. \\
-6 & Conclusion and Future Work & Answers to the research questions, the status of each hypothesis, limitations, and future directions. \\
+6 & Conclusion and Future Work & Answers to the research questions, the status of the hypothesis, limitations, and future directions. \\
 7 & References & Only the sources cited. \\
 8 & Appendix & Fold tables, per-aspect tables, commands to reproduce the runs, and settings of every model. \\
 \bottomrule
@@ -115,4 +115,4 @@ Beyond this project, the following directions are open: a neutral sentiment clas
 
 \section{Conclusion}
 
-The Semester VII work has given a clear problem, a documented design, an audited dataset and first evidence from a pilot. In the pilot, DeBERTa-v3 was more accurate than RoBERTa in every fold, mostly on rare negatives and mixed-polarity reviews, on a simplified task and with a single seed. Whether this holds for the full task, and whether focal loss and the gated hybrid add anything, will be decided by the experiments of Semester VIII, with decision rules that were written before they were run.
+The Semester VII work has given a clear problem, a documented design, an audited dataset and first evidence from a pilot. In the pilot, DeBERTa-v3 was more accurate than RoBERTa in every fold, mostly on rare negatives and mixed-polarity reviews, on a simplified task and with a single seed. Whether this holds for the full task, and whether focal loss and the gated hybrid add anything, will be decided by the experiments of Semester VIII, with a decision rule that was written before it was run.

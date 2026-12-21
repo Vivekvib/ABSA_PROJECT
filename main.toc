@@ -2,69 +2,69 @@
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Background}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Overview of this Work}{2}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Contributions and Novelty Statement}{3}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Scope of this Report}{4}{section.1.4}%
-\contentsline {section}{\numberline {1.5}Organisation of the Report}{4}{section.1.5}%
-\contentsline {chapter}{\numberline {2}Motivation \& Problem Definition}{5}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Motivation}{5}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Problem Statement}{6}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Scope of the Research}{6}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Objectives}{7}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Research Questions}{7}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Hypotheses and Operational Definitions}{7}{section.2.6}%
-\contentsline {subsection}{\numberline {2.6.1}Variables and definitions}{7}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.6.2}Hypotheses}{8}{subsection.2.6.2}%
-\contentsline {chapter}{\numberline {3}Notations and Preliminaries}{9}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Task and Notation}{9}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Pre-trained Encoders}{9}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}RoBERTa}{10}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}DeBERTa and DeBERTa-v3}{10}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Evaluation Metrics}{11}{section.3.3}%
-\contentsline {chapter}{\numberline {4}Literature Review}{12}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Search Strategy}{12}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Review of Related Work}{13}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}ABSA tasks, benchmarks and surveys}{13}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Pre-trained encoders for ABSA}{14}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}E-commerce review studies}{15}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Class imbalance and focal loss}{16}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Fusion and ensembles}{17}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Large language models and generative ABSA}{18}{subsection.4.2.6}%
-\contentsline {subsection}{\numberline {4.2.7}Evaluation, calibration and data splitting}{18}{subsection.4.2.7}%
-\contentsline {section}{\numberline {4.3}Research Gap}{19}{section.4.3}%
-\contentsline {chapter}{\numberline {5}Methodology}{21}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Dataset Used}{22}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Source and size}{22}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Audit and the Packaging problem}{22}{subsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.1.3}Pair file used in the pilot}{22}{subsection.5.1.3}%
-\contentsline {subsection}{\numberline {5.1.4}Splits}{23}{subsection.5.1.4}%
-\contentsline {section}{\numberline {5.2}Software and Tools}{23}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Code}{24}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Code Files}{24}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Code Snippets}{25}{subsection.5.3.2}%
-\contentsline {section}{\numberline {5.4}Results and Observations}{26}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Overall results}{26}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Results by aspect}{28}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Reviews with mixed polarity}{28}{subsection.5.4.3}%
-\contentsline {subsection}{\numberline {5.4.4}Evaluation loss during training}{29}{subsection.5.4.4}%
-\contentsline {subsection}{\numberline {5.4.5}What the pilot supports and what it does not}{30}{subsection.5.4.5}%
-\contentsline {subsection}{\numberline {5.4.6}Joint comparison with the second report}{31}{subsection.5.4.6}%
-\contentsline {section}{\numberline {5.5}Limitation Observed during Implementation}{32}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Ethical and Practical Considerations}{33}{section.5.6}%
-\contentsline {chapter}{\numberline {6}Conclusion \& Future work}{35}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Summary of the Work Done}{35}{section.6.1}%
-\contentsline {section}{\numberline {6.2}What the Results Show and Do Not Show}{36}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Limitations of the Present Work}{36}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Plan for Semester VIII}{36}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Decision Points and Fallbacks}{36}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Risks}{38}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Division of Work}{38}{section.6.7}%
-\contentsline {section}{\numberline {6.8}Proposed Chapters of the Final Dissertation}{38}{section.6.8}%
-\contentsline {section}{\numberline {6.9}Expected Contributions and Future Directions}{39}{section.6.9}%
-\contentsline {section}{\numberline {6.10}Conclusion}{40}{section.6.10}%
-\contentsline {chapter}{\numberline {7}References}{41}{chapter.7}%
-\contentsline {chapter}{\numberline {8}Appendix}{48}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Abbreviations}{48}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Pilot Results by Fold and Epoch}{48}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Full Per-Aspect Results}{49}{section.8.3}%
-\contentsline {section}{\numberline {8.4}Settings and Commands to Reproduce the Pilot}{50}{section.8.4}%
-\contentsline {section}{\numberline {8.5}Code of the Mixed-Polarity Analysis}{51}{section.8.5}%
+\contentsline {section}{\numberline {1.3}Contributions and Novelty Statement}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Scope of this Report}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Organisation of the Report}{3}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Motivation \& Problem Definition}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Motivation}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Problem Statement}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Scope of the Research}{5}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Objectives}{5}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Research Questions}{5}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Hypothesis and Operational Definitions}{6}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Variables and definitions}{6}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Hypothesis}{6}{subsection.2.6.2}%
+\contentsline {chapter}{\numberline {3}Notations and Preliminaries}{7}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Task and Notation}{7}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Pre-trained Encoders}{7}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}RoBERTa}{7}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}DeBERTa and DeBERTa-v3}{8}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Evaluation Metrics}{8}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Literature Review}{10}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Search Strategy}{10}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Review of Related Work}{11}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}ABSA tasks, benchmarks and surveys}{11}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Pre-trained encoders for ABSA}{12}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}E-commerce review studies}{12}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Class imbalance and focal loss}{13}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Fusion and ensembles}{14}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Large language models and generative ABSA}{14}{subsection.4.2.6}%
+\contentsline {subsection}{\numberline {4.2.7}Evaluation, calibration and data splitting}{14}{subsection.4.2.7}%
+\contentsline {section}{\numberline {4.3}Research Gap}{15}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Methodology}{17}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Dataset Used}{17}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Source and size}{17}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Audit and the Packaging problem}{18}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Pair file used in the pilot}{18}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Splits}{18}{subsection.5.1.4}%
+\contentsline {section}{\numberline {5.2}Software and Tools}{19}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Code}{19}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Code Files}{19}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Code Snippets}{19}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}Results and Observations}{21}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Overall results}{21}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Results by aspect}{22}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Reviews with mixed polarity}{22}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Evaluation loss during training}{23}{subsection.5.4.4}%
+\contentsline {subsection}{\numberline {5.4.5}What the pilot supports and what it does not}{24}{subsection.5.4.5}%
+\contentsline {subsection}{\numberline {5.4.6}Joint comparison with the second report}{24}{subsection.5.4.6}%
+\contentsline {section}{\numberline {5.5}Limitation Observed during Implementation}{25}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Ethical and Practical Considerations}{26}{section.5.6}%
+\contentsline {chapter}{\numberline {6}Conclusion \& Future work}{27}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Summary of the Work Done}{27}{section.6.1}%
+\contentsline {section}{\numberline {6.2}What the Results Show and Do Not Show}{27}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Limitations of the Present Work}{28}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Plan for Semester VIII}{28}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Decision Points and Fallbacks}{28}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Risks}{29}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Division of Work}{30}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Proposed Chapters of the Final Dissertation}{30}{section.6.8}%
+\contentsline {section}{\numberline {6.9}Expected Contributions and Future Directions}{30}{section.6.9}%
+\contentsline {section}{\numberline {6.10}Conclusion}{31}{section.6.10}%
+\contentsline {chapter}{\numberline {7}References}{32}{chapter.7}%
+\contentsline {chapter}{\numberline {8}Appendix}{37}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Abbreviations}{37}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Pilot Results by Fold and Epoch}{37}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Full Per-Aspect Results}{37}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Settings and Commands to Reproduce the Pilot}{38}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Code of the Mixed-Polarity Analysis}{39}{section.8.5}%

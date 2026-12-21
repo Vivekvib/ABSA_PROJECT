@@ -2,7 +2,7 @@
 % VERIFY: every number in this chapter was recomputed from your Stage 1 files (results.json, predictions.csv, per_aspect_report.csv).
 % Items in red [ ] need your input. Nothing here claims a result for the full task: only the pilot has been run.
 
-This chapter describes the data, the tools and the code, and reports what has actually been run so far, which is a pilot study on a simplified version of the task (Section~\ref{sec:prelim-task}). It ends with the limitations and the ethical points. The full multi-label experiments (presence detection, focal loss, the gated hybrid, several seeds and the bootstrap) are not run yet. They are described as the plan in Chapters~\ref{ch:prelim} and~\ref{ch:conclusion}, and nothing in this chapter should be read as a result for them.
+This chapter describes the data, the tools and the code, and reports what has actually been run so far, which is a pilot study on a simplified version of the task (Section~\ref{sec:prelim-task}). It ends with the limitations and the ethical points. The full multi-label experiments (presence detection, focal loss, the gated hybrid, several seeds and the bootstrap) are not run yet. They are described as the plan in Chapter~\ref{ch:conclusion}, and nothing in this chapter should be read as a result for them.
 
 \textbf{Research pathway.} This project follows Research Pathway~A (empirical research), chosen with the supervisor, Prof.\ Hema Banati, because it answers its research questions by measuring models on labelled data. The five points of the pathway are covered as follows.
 
@@ -189,7 +189,7 @@ Reported metrics & Values after the last epoch (no early stopping, no model save
 
 \section{Results and Observations}\label{sec:results}
 
-\textbf{Preliminary.} All results below are for the simplified pilot task, with the aspect given, one seed and cross-validation folds. They are not results for the full task and not a test of the hypotheses of Chapter~\ref{ch:problem}.
+\textbf{Preliminary.} All results below are for the simplified pilot task, with the aspect given, one seed and cross-validation folds. They are not results for the full task and not a test of the hypothesis of Chapter~\ref{ch:problem}.
 
 \subsection{Overall results}
 
@@ -221,7 +221,7 @@ Mean $\pm$ SD & $96.02\pm0.54$ & $97.89\pm0.27$ & 1.87 & $0.9909\pm0.0032$ & $0.
 
 Table~\ref{tab:aspect} breaks the accuracy down by aspect. DeBERTa-v3 is at least as accurate as RoBERTa on every aspect, with equal scores only for Payment. The largest differences are on Product features (5.1 points), Pricing (3.9), Information (3.1), Product availability (2.9) and Item quality (2.8). The smallest are on Return process (0.5) and Delivered product status (0.9).
 
-The recall of the negative class shows the pattern most clearly. On Pricing, RoBERTa finds 49.0\% of the negative pairs and DeBERTa-v3 finds 79.6\%. On Product availability the figures are 55.0\% and 85.0\%, and on Item quality 76.1\% and 93.2\%. These are all aspects in which most pairs are positive. On the aspects whose negative class is common, such as Shipping and Trust, both models are above 97\% and the gap is small. This is consistent with the idea that DeBERTa-v3 is better at rare negatives, which is the focus of H1. It does not prove it. The negative counts are small (for example 49 for Pricing and 20 for Product availability), the data is one seed, and the aspect is given to the model. Payment reaches 100\% with both models, but it has only 57 pairs, so this number should not be given any weight.
+The recall of the negative class shows the pattern most clearly. On Pricing, RoBERTa finds 49.0\% of the negative pairs and DeBERTa-v3 finds 79.6\%. On Product availability the figures are 55.0\% and 85.0\%, and on Item quality 76.1\% and 93.2\%. These are all aspects in which most pairs are positive. On the aspects whose negative class is common, such as Shipping and Trust, both models are above 97\% and the gap is small. This is consistent with the idea that DeBERTa-v3 is better at rare negatives, which is the question behind RQ2. It does not prove it. The negative counts are small (for example 49 for Pricing and 20 for Product availability), the data is one seed, and the aspect is given to the model. Payment reaches 100\% with both models, but it has only 57 pairs, so this number should not be given any weight.
 
 \begin{table}[!htb]
 \caption{Pilot accuracy and negative recall by aspect}\label{tab:aspect}
@@ -290,7 +290,7 @@ Figure~\ref{fig:loss} shows the evaluation loss after each epoch. In all four fo
 
 \subsection{What the pilot supports and what it does not}
 
-The pilot gives first evidence, for one seed and a simplified task, that DeBERTa-v3 is more accurate than RoBERTa on this data, and that the difference is larger on rare negatives and on reviews with mixed polarity. It is consistent with H1, but H1 is defined for the full multi-label task with several seeds and a bootstrap, and has not been tested. The pilot says nothing about focal loss (H2), the gated hybrid (H3) or the combination (H4). The results should not be compared with the numbers in the dataset paper, because the exact setting of that paper may differ from ours. 
+The pilot gives first evidence, for one seed and a simplified task, that DeBERTa-v3 is more accurate than RoBERTa on this data, and that the difference is larger on rare negatives and on reviews with mixed polarity. It is consistent with H1, but H1 is defined for the full multi-label task with several seeds and a bootstrap, and has not been tested. The pilot says nothing about focal loss or the gated hybrid, which are planned for Semester VIII. The results should not be compared with the numbers in the dataset paper, because the exact setting of that paper may differ from ours. 
 
 \subsection{Joint comparison with the second report}
 
@@ -306,7 +306,7 @@ This section compares RoBERTa (the report of Bhavya Parashar) and DeBERTa-v3 (th
 
 \textit{Cost.} \texttt{roberta-base} has about 125 million parameters and \texttt{deberta-v3-base} about 184 million, of which most of the difference is the larger embedding table (published figures). Training time and latency are not compared here. They are among the planned controls.
 
-\textit{What this does and does not show.} The pilot is consistent with H1, but it does not test it. It has one seed, no significance test, and a task that does not require detecting which aspects are present. The learning rate was chosen after seeing RoBERTa results on the same data and was not tuned separately for DeBERTa-v3. The comparison also says nothing about focal loss (H2) or the hybrid (H3). These are planned for Semester VIII, with repeated seeds and a paired bootstrap over whole reviews.
+\textit{What this does and does not show.} The pilot is consistent with H1, but it does not test it. It has one seed, no significance test, and a task that does not require detecting which aspects are present. The learning rate was chosen after seeing RoBERTa results on the same data and was not tuned separately for DeBERTa-v3. The comparison also says nothing about focal loss or the hybrid. These are planned for Semester VIII, with repeated seeds and a paired bootstrap over whole reviews.
 \section{Limitation Observed during Implementation}
 
 \begin{itemize}[leftmargin=1.5cm,itemsep=3pt]

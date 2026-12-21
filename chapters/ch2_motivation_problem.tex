@@ -35,6 +35,7 @@ The problem addressed in this project is how the choice of encoder (RoBERTa, DeB
   \item Synthetic data generation as a core method.
 \end{itemize}
 
+\textbf{Planned, not in this report's objectives.} Focal loss, the gated hybrid and the controls are planned Semester VIII work; they have no objective, research question or hypothesis in this report.
 
 \section{Objectives}
 
@@ -53,7 +54,7 @@ This part of the project has two objectives.
   \item[\textbf{RQ2.}] For which aspects do the two models give different results? Does the gap get bigger when customers rarely say something negative about that aspect?
   \item[\textbf{RQ3.}] How well does each model do when one review has both good and bad opinions, compared with reviews that are all good, all bad, or about one aspect only?
 \end{enumerate}
-\section{Hypotheses and Operational Definitions}
+\section{Hypothesis and Operational Definitions}
 
 \subsection{Variables and definitions}\label{sec:hyp-defs}
 
@@ -66,9 +67,9 @@ The independent variables are the encoder (RoBERTa \& DeBERTa-v3). The dependent
   \item \textbf{Comparison of two models:} several random seeds (3 to 5) and a paired bootstrap over the test reviews with 5{,}000 resamples. Each difference is reported with a 95\% interval. Per-aspect thresholds and all hyper-parameters are tuned on the validation set only, and the test set is frozen early.
 \end{itemize}
 
-\subsection{Hypotheses}
+\subsection{Hypothesis}
 
-The hypotheses were stated before the experiments, and negative results will be reported. 
+The hypothesis was stated before the experiments, and negative results will be reported. 
 
 \noindent\textbf{H1.} DeBERTa-v3 is at least as good as RoBERTa. \\
 \textbf{H$_0$1.} DeBERTa-v3 has a lower macro-F1 on aspect presence than RoBERTa ($\Delta<0$). \\

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.23)  20 DEC 2026 14:31
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.23)  21 DEC 2026 13:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -9,8 +9,8 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
 (c:/texlive/2026/texmf-dist/tex/latex/base/report.cls
 Document Class: report 2026-06-04 v1.4n Standard LaTeX document class
-(c:/texlive/2026/texmf-dist/tex/latex/base/size12.clo
-File: size12.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+(c:/texlive/2026/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count273
 \c@chapter=\count274
@@ -838,12 +838,12 @@ LaTeX Font Info:    ... okay on input line 118.
 * \topmargin=-1.14944pt
 * \headheight=12.0pt
 * \headsep=25.0pt
-* \topskip=12.0pt
+* \topskip=10.0pt
 * \footskip=30.0pt
-* \marginparwidth=35.0pt
-* \marginparsep=10.0pt
+* \marginparwidth=57.0pt
+* \marginparsep=11.0pt
 * \columnsep=10.0pt
-* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
 * \hoffset=0.0pt
 * \voffset=0.0pt
 * \mag=1000
@@ -987,21 +987,16 @@ File: figures/dsc_logo.png Graphic file (type bmp)
 <figures/dsc_logo.png>
  [1
 
-]
-Overfull \hbox (7.92923pt too wide) in paragraph at lines 39--42
-\TU/TeXGyreTermes(0)/m/n/12 I would like to express my sincere gratitude to my supervisor, [], 
- []
-
-[1
+] [1
 
 ]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 70.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 69.
  (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (c:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 70.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 69.
  (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (c:/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg
@@ -1010,12 +1005,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 ) [2
 
-]
-Underfull \hbox (badness 10000) in paragraph at lines 112--113
-\TU/TeXGyreTermes(0)/m/n/12 Dyal Singh College, New Delhi-
- []
-
-[3
+] [3
 
 ]
 File: figures/dsc_logo.png Graphic file (type bmp)
@@ -1026,17 +1016,17 @@ File: figures/dsc_logo.png Graphic file (type bmp)
 File: figures/dsc_logo.png Graphic file (type bmp)
 <figures/dsc_logo.png>
 
-Underfull \hbox (badness 10000) in paragraph at lines 147--147
-[]|\TU/TeXGyreTermes(0)/m/n/12 Aspect-Based Sentiment Analysis of E-
+Underfull \hbox (badness 10000) in paragraph at lines 146--146
+[]|\TU/TeXGyreTermes(0)/m/n/10 Aspect-Based Sentiment Analysis of E-Commerce Cus-
  []
 
 
-Overfull \hbox (11.99995pt too wide) in paragraph at lines 145--154
+Overfull \hbox (11.99995pt too wide) in paragraph at lines 144--153
 []  
  []
 
 
-Overfull \hbox (11.99995pt too wide) in paragraph at lines 159--166
+Overfull \hbox (11.99995pt too wide) in paragraph at lines 158--165
 []  
  []
 
@@ -1055,570 +1045,130 @@ Chapter 1.
 [1
 
 
-] [2] [3]) (./chapters/ch2_motivation_problem.tex [4]
+] [2]) (./chapters/ch2_motivation_problem.tex [3]
 Chapter 2.
-[5
+[4
 
-] [6] [7]) (./chapters/ch3_notations_preliminaries.tex [8]
+] [5]) (./chapters/ch3_notations_preliminaries.tex [6]
 Chapter 3.
-[9
-
-]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [10]) (./chapters/ch4_literature_review.tex [11]
+[7
+
+] [8]) (./chapters/ch4_literature_review.tex [9]
 Chapter 4.
-[12
+[10
 
-]
-Underfull \hbox (badness 10000) in paragraph at lines 65--66
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Counts are from the 53-paper table kept with this project. A few papers fit more than one
- []
-
-[13] [14] [15] [16] [17]
-Underfull \hbox (badness 10000) in paragraph at lines 129--129
-[]|\TU/TeXGyreTermes(0)/m/n/10 Davoodi, Mezei, &
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 129--129
-[]|\TU/TeXGyreTermes(0)/m/n/10 14 aspects, polarity,
+] [11] [12] [13] [14]
+Underfull \hbox (badness 1577) in paragraph at lines 129--129
+[]|\TU/TeXGyreTermes(0)/m/n/8 Davoodi, Mezei, & Heikkilä
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 129--130
-[]|\TU/TeXGyreTermes(0)/m/n/10 LSTM, BERT, DistilBERT,
+[]|\TU/TeXGyreTermes(0)/m/n/8 LSTM, BERT, DistilBERT, XLNet,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 130--130
-[]|\TU/TeXGyreTermes(0)/m/n/10 Aspects and 3-class
+Underfull \hbox (badness 3039) in paragraph at lines 135--135
+[]|\TU/TeXGyreTermes(0)/m/n/8 3 aspects, 3-class sentiment,
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 131--131
-[]|\TU/TeXGyreTermes(0)/m/n/10 Aspect-level sentiment,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 131--132
-[]|\TU/TeXGyreTermes(0)/m/n/10 BERT, RoBERTa with local
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 132--132
-[]|\TU/TeXGyreTermes(0)/m/n/10 Multi-label emotion
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 133--133
-[]|\TU/TeXGyreTermes(0)/m/n/10 Subjectivity detection,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
-[]|\TU/TeXGyreTermes(0)/m/n/10 Answer clarity, political
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 135--135
-[]|\TU/TeXGyreTermes(0)/m/n/10 3 aspects, 3-class senti-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 144--146
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Entries come from the abstracts or the first pages of the papers, and for Moushi et al.
- []
-
-[18] [19]) (./chapters/ch5_methodology.tex [20]
+[15]) (./chapters/ch5_methodology.tex [16]
 Chapter 5.
-[21
+[17
+
+] [18]
+Underfull \hbox (badness 1210) in paragraph at lines 71--75
+\TU/TeXGyreTermes(0)/m/n/10 on the local laptop environment, and PyTorch 2.14.1+cu130 (CUDA 13.0) on
+ []
+
+
+Underfull \hbox (badness 1199) in paragraph at lines 71--75
+\TU/TeXGyreTermes(0)/m/n/10 Google Colab. Training used 16-bit mixed precision (fp16), enabled through
+ []
+
+
+Overfull \hbox (3.6724pt too wide) in paragraph at lines 80--84
+\TU/TeXGyreTermes(0)/m/n/10 Google Colab, used for grouped, stratified cross-validation (\TU/lmtt/m/n/10 StratifiedGroupKFold\TU/TeXGyreTermes(0)/m/n/10 )
+ []
+
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 123.
+[19] [20] [21] [22]
+File: figures/val_loss_curves.pdf Graphic file (type pdf)
+<use figures/val_loss_curves.pdf>
+ [23] [24] [25]
+Underfull \hbox (badness 4254) in paragraph at lines 329--330
+[]\TU/TeXGyreTermes(0)/b/n/10 Licence and terms. \TU/TeXGyreTermes(0)/m/n/10 The processed dataset is published on figshare (DOI
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 329--330
+\TU/TeXGyreTermes(0)/m/n/10 10.6084/m9.figshare.24980994.v1), and the original reviews come from the public Trust-
+ []
+
+) (./chapters/ch6_conclusion_future_work.tex [26]
+Chapter 6.
+[27
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 59--60
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Computed from \TU/lmtt/m/n/10 per_aspect_report.csv\TU/TeXGyreTermes(0)/m/n/10 . Pairs are (aspect, review) combinations in
- []
-
-[22]
-Underfull \hbox (badness 1019) in paragraph at lines 71--75
-\TU/TeXGyreTermes(0)/m/n/12 (CUDA 13.2) on the local laptop environment, and PyTorch 
+Underfull \hbox (badness 5681) in paragraph at lines 37--37
+[]|\TU/TeXGyreTermes(0)/m/n/8 Frozen test set, final
  []
 
 
-Overfull \hbox (31.61235pt too wide) in paragraph at lines 71--75
-\TU/TeXGyreTermes(0)/m/n/12 mixed precision (fp16), enabled through \TU/lmtt/m/n/12 TrainingArguments(fp16=True)\TU/TeXGyreTermes(0)/m/n/12 .  
- []
-
-[23]
-Underfull \hbox (badness 1014) in paragraph at lines 86--92
-[]\TU/TeXGyreTermes(0)/b/n/12 Local hardware: \TU/TeXGyreTermes(0)/m/n/12 all local runs were performed on a laptop 
- []
-
-
-Underfull \hbox (badness 1533) in paragraph at lines 92--94
-[]\TU/TeXGyreTermes(0)/b/n/12 Reporting: \TU/TeXGyreTermes(0)/m/n/12 L[]T[]X and Overleaf, with APA 7 style through 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Trains and evaluates one model with grouped 4-fold
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 110--111
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 The 6,175 (aspect, review) pairs, with the columns
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 111--112
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 For each model: the arguments used, the metrics and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 111--112
-\TU/TeXGyreTermes(0)/m/n/10.95 per-epoch evaluation curve of each fold, and the mean
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 112--113
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 For each model: one row per test pair with the true la-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 112--113
-\TU/TeXGyreTermes(0)/m/n/10.95 bel, the probability of the positive class, the prediction
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 113--114
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Accuracy, F1 and recall of the negative class for each
- []
-
-[24]
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 123.
- [25]
-Underfull \hbox (badness 10000) in paragraph at lines 187--188
-\TU/TeXGyreTermes(0)/m/n/10 in the saved curves. The optimiser and the learning-rate schedule are not set in the script, so
- []
-
-[26]
-Underfull \hbox (badness 10000) in paragraph at lines 217--218
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Values after the last epoch. SD is the population standard deviation over the 4 folds (the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 217--218
-\TU/TeXGyreTermes(0)/m/n/10 value stored in \TU/lmtt/m/n/10 results.json\TU/TeXGyreTermes(0)/m/n/10 ); the sample standard deviation would be about 15% larger.
- []
-
-[27]
-Underfull \hbox (badness 10000) in paragraph at lines 252--253
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 RoB. = RoBERTa, DeB. = DeBERTa-v3, Diff. = DeBERTa-v3 minus RoBERTa. Ma-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 252--253
-\TU/TeXGyreTermes(0)/m/n/10 jority is the share of the more common polarity of that aspect. The mean accuracy over the 13
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 252--253
-\TU/TeXGyreTermes(0)/m/n/10 aspects is 94.96% for RoBERTa and 96.98% for DeBERTa-v3 (our calculation); it differs from
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 277--278
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 “One aspect” means a review with a single present aspect. “Mixed” means at least one
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 277--278
-\TU/TeXGyreTermes(0)/m/n/10 positive and one negative aspect. Computed from \TU/lmtt/m/n/10 predictions.csv \TU/TeXGyreTermes(0)/m/n/10 of both models (same
+Underfull \hbox (badness 5696) in paragraph at lines 39--39
+[]|\TU/TeXGyreTermes(0)/m/n/8 Chosen focal settings,
  []
 
 [28]
-Overfull \vbox (4.3489pt too high) has occurred while \output is active []
-
- [29]
-File: figures/val_loss_curves.pdf Graphic file (type pdf)
-<use figures/val_loss_curves.pdf>
- [30]
-Underfull \hbox (badness 1466) in paragraph at lines 307--308
-[]\TU/TeXGyreTermes(0)/m/it/12 Cost. \TU/lmtt/m/n/12 roberta-base \TU/TeXGyreTermes(0)/m/n/12 has about 125 million parameters and 
+Underfull \hbox (badness 3590) in paragraph at lines 74--74
+[]|\TU/TeXGyreTermes(0)/m/n/9 The expanded data cannot be
  []
 
-[31] [32]) (./chapters/ch6_conclusion_future_work.tex [33] [34]
-Chapter 6.
-[35
-
-]
-Underfull \hbox (badness 10000) in paragraph at lines 37--37
-[]|\TU/TeXGyreTermes(0)/m/n/10 Resolve the Packaging problem (recover
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 37--37
-\TU/TeXGyreTermes(0)/m/n/10 the labels or keep 13 aspects). Check the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 37--37
-\TU/TeXGyreTermes(0)/m/n/10 15 reviews with no aspect. Decide on
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 37--37
-\TU/TeXGyreTermes(0)/m/n/10 expanding the data, subject to the licence
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 37--37
-\TU/TeXGyreTermes(0)/m/n/10 check. Build the multi-label table. Create
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 37--37
-\TU/TeXGyreTermes(0)/m/n/10 grouped, label-stratified splits. Have the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 37--37
-[]|\TU/TeXGyreTermes(0)/m/n/10 Frozen test set,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 38--38
-[]|\TU/TeXGyreTermes(0)/m/n/10 Train RoBERTa and DeBERTa-v3 on
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 38--38
-\TU/TeXGyreTermes(0)/m/n/10 the full task (presence and polarity) with
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 38--38
-\TU/TeXGyreTermes(0)/m/n/10 binary cross-entropy. Use 3 to 5 seeds.
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 38--38
-\TU/TeXGyreTermes(0)/m/n/10 Tune thresholds on the validation set
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 38--38
-[]|\TU/TeXGyreTermes(0)/m/n/10 Two baselines with
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 39--39
-[]|\TU/TeXGyreTermes(0)/m/n/10 Run the focal-loss search on the valida-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 39--39
-\TU/TeXGyreTermes(0)/m/n/10 tion set (27 settings). Train the class-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 39--39
-[]|\TU/TeXGyreTermes(0)/m/n/10 Chosen focal set-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 40--40
-[]|\TU/TeXGyreTermes(0)/m/n/10 Build and train the gated hybrid. Build
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 40--40
-\TU/TeXGyreTermes(0)/m/n/10 the controls: probability ensemble, con-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 41--41
-[]|\TU/TeXGyreTermes(0)/m/n/10 Paired bootstrap, calibration, parameter
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 41--41
-\TU/TeXGyreTermes(0)/m/n/10 counts and latency, error analysis, and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 41--41
-\TU/TeXGyreTermes(0)/m/n/10 tests across time and company if the data
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 42--42
-[]|\TU/TeXGyreTermes(0)/m/n/10 Write the final dissertation, the joint
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 42--42
-\TU/TeXGyreTermes(0)/m/n/10 comparison with the partner’s report, the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 42--42
-\TU/TeXGyreTermes(0)/m/n/10 presentation and the video. Prepare for
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 47--48
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 The six core models are the three encoders with the two losses. The run time of each
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 47--48
-\TU/TeXGyreTermes(0)/m/n/10 model on the 6 GB GPU has not been measured for the full task, so the months are an estimate
- []
-
-[36] [37]
-Underfull \hbox (badness 10000) in paragraph at lines 72--72
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Rare aspects have too few
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 72--72
-\TU/TeXGyreTermes(0)/m/n/10.95 examples for a reliable
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 72--73
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Flag aspects with fewer than about 30 human-verified
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 72--73
-\TU/TeXGyreTermes(0)/m/n/10.95 test positives, report the intervals, and avoid strong
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 74--74
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 The expanded data cannot
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 75--75
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Compute and time limits
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 75--76
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Base-size models, fp16, small batches, a fixed run
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 76--76
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 The hybrid does not fit or
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 76--77
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 The options at decision point 4. Report a negative
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 77--77
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Results do not support the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 77--78
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 The hypotheses and decision rules are written in
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 78--78
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Gains come from extra pa-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 78--78
-\TU/TeXGyreTermes(0)/m/n/10.95 rameters or class weights,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 78--79
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 The size-matched ensemble, the concatenation model
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 78--79
-\TU/TeXGyreTermes(0)/m/n/10.95 and class-weighted cross-entropy are included as
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 79--79
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Overlap between the two
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 79--80
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Agree with the supervisor on how shared material
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 79--80
-\TU/TeXGyreTermes(0)/m/n/10.95 is written and cited, and check both reports with the
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--99
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 As now, updated with the final results and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 99--99
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Motivation and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 99--100
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 As now, with the final objectives, research
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--100
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Notations and Pre-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 As now, with the open design choices fixed
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 100--101
-\TU/TeXGyreTermes(0)/m/n/10.95 (pooling, gate size, polarity loss, calibration
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 101--102
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 As now, with the completed search record and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Dataset after the audit, the final splits, tools
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-\TU/TeXGyreTermes(0)/m/n/10.95 and code, and the results of all experiments:
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-\TU/TeXGyreTermes(0)/m/n/10.95 pilot, baselines, focal loss, hybrid, controls,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-\TU/TeXGyreTermes(0)/m/n/10.95 bootstrap, calibration and cost. The joint com-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--103
-\TU/TeXGyreTermes(0)/m/n/10.95 parison with the partner’s report. Limitations,
+[29]
+Underfull \hbox (badness 2005) in paragraph at lines 99--99
+[]|\TU/TeXGyreTermes(0)/m/n/9 Motivation and Problem
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 103--103
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Conclusion and
+[]|\TU/TeXGyreTermes(0)/m/n/9 Conclusion and Future
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 103--104
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Answers to the research questions, the status
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 103--104
-\TU/TeXGyreTermes(0)/m/n/10.95 of each hypothesis, limitations, and future
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 105--106
-[]|\TU/TeXGyreTermes(0)/m/n/10.95 Fold tables, per-aspect tables, commands
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 105--106
-\TU/TeXGyreTermes(0)/m/n/10.95 to reproduce the runs, and settings of every
- []
-
-[38]) [39] [40]
+[30]) [31]
 Chapter 7.
+[32
 
-Underfull \hbox (badness 1231) in paragraph at lines 141--141
-\TU/TeXGyreTermes(0)/m/it/12 Gated multimodal units for information fusion\TU/TeXGyreTermes(0)/m/n/12 . arXiv. []$[] [] [] [] []  [] 
- []
-
-[41
-
-] [42] [43]
-Underfull \hbox (badness 1571) in paragraph at lines 141--141
-[][]\TU/TeXGyreTermes(0)/m/n/12 Liao, W., Zeng, B., Yin, X., & Wei, P. (2021). An improved aspect- 
- []
-
-
-Underfull \hbox (badness 1014) in paragraph at lines 141--141
-\TU/TeXGyreTermes(0)/m/n/12 category sentiment analysis model for text sentiment analysis 
- []
-
-
-Underfull \hbox (badness 1292) in paragraph at lines 141--141
-\TU/TeXGyreTermes(0)/m/n/12 based on RoBERTa. \TU/TeXGyreTermes(0)/m/it/12 Applied Intelligence\TU/TeXGyreTermes(0)/m/n/12 , \TU/TeXGyreTermes(0)/m/it/12 51\TU/TeXGyreTermes(0)/m/n/12 (6), 3522–3533. 
- []
-
-[44]
-Underfull \hbox (badness 1062) in paragraph at lines 141--141
-[][]\TU/TeXGyreTermes(0)/m/n/12 Praveen, M., Vijay, R. R., Shreeram, R. S. A., & Manohar, S. (2025). 
- []
-
-[45] [46] (./chapters/ch8_appendix.tex [47]
+] [33] [34] [35] (./chapters/ch8_appendix.tex [36]
 Chapter 8.
 
-Underfull \hbox (badness 10000) in paragraph at lines 76--77
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Figure []1[] shows the same values. The lowest loss of each fold is not always at the last
+Underfull \hbox (badness 1072) in paragraph at lines 109--110
+[]\TU/TeXGyreTermes(0)/m/it/8 Note. \TU/TeXGyreTermes(0)/m/n/8 Pos. = positive share, Maj. = majority-class share, RoB. = RoBERTa, DeB. = DeBERTa-v3. Source:
  []
 
-[48
+[37
 
-]
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
-[]\TU/TeXGyreTermes(0)/m/it/10 Note. \TU/TeXGyreTermes(0)/m/n/10 Pos. = positive share, Maj. = majority-class share, RoB. = RoBERTa, DeB. = DeBERTa-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
-\TU/TeXGyreTermes(0)/m/n/10 v3. Source: \TU/lmtt/m/n/10 per_aspect_report.csv\TU/TeXGyreTermes(0)/m/n/10 . Aspects with 57 to 97 pairs (Payment, Information)
- []
-
-[49] [50]) [51] (./main.aux)
+] [38] [39]) [40] (./main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: BDF21AA8CA016AB5C67A2E2D2F29DE42;12209.
+(rerunfilecheck)             Checksum: E1EE9B1626A2E1FB4478F6FA66A94B93;12209.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 29121 strings out of 467614
- 566456 string characters out of 5421194
- 1773197 words of memory out of 5000000
- 58037 multiletter control sequences out of 15000+600000
- 636989 words of font info for 104 fonts, out of 8000000 for 9000
+ 29108 strings out of 467614
+ 566037 string characters out of 5421194
+ 1774050 words of memory out of 5000000
+ 58022 multiletter control sequences out of 15000+600000
+ 635433 words of font info for 97 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 60i,9n,93p,1714b,5481s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 60i,9n,93p,1714b,5471s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (60 pages).
+Output written on main.pdf (49 pages).

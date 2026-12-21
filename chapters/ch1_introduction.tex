@@ -18,15 +18,17 @@ The task studied is to predict, for each review, (1) which aspects are present a
 
 The data comes from \textcite{davoodi2026aspectbased}, who collected Trustpilot reviews of five fashion shops and labelled them with 14 aspect categories and a binary polarity. Their data gives 2,782 usable reviews. In the copy used here, the labels for one aspect, Packaging, are corrupted, so Packaging is excluded for now and 13 aspects are used. This is explained in Section~\ref{sec:dataset}.
 
-The agreed design is a $3\times2$ comparison. Three encoders are compared: RoBERTa, DeBERTa-v3 and a gated hybrid that combines both. Each is trained with two losses, binary cross-entropy and focal loss. Several controls are planned so that any gain can be traced to its real source: a probability ensemble of RoBERTa and DeBERTa-v3, a concatenation-fusion model, an ensemble of two DeBERTa-v3 runs of the same total size, a class-weighted cross-entropy comparator, and measurements of parameter count and speed.
+he planned design for Semester VIII is a $3\times2$ comparison. Three encoders are compared: RoBERTa, DeBERTa-v3 and a gated hybrid that combines both. Each is trained with two losses, binary cross-entropy and focal loss. Several controls are planned so that any gain can be traced to its real source: a probability ensemble of RoBERTa and DeBERTa-v3, a concatenation-fusion model, an ensemble of two DeBERTa-v3 runs of the same total size, a class-weighted cross-entropy comparator, and measurements of parameter count and speed.
 
 The work is shared between two students. This report is written with DeBERTa-v3 as its main focus. RoBERTa and the other components are still described, in less detail. A companion report by Bhavya Parashar takes RoBERTa as its main focus, and the results of the two reports are brought together in a joint comparison (Section~\ref{sec:results}).
+
+These are planned work and are not part of the objectives of this report.
 
 \section{Contributions and Novelty Statement}
 
 At the end of Semester VII, the contributions of this report are the following.
 \begin{itemize}[leftmargin=1.5cm,itemsep=2pt]
-  \item A documented research design: problem, scope, objectives, research questions, hypotheses and an evaluation plan (Chapter~\ref{ch:problem}).
+  \item A documented research design: problem, scope, objectives, research questions, a hypothesis and an evaluation plan (Chapter~\ref{ch:problem}).
   \item An audit of the dataset, including the finding that the Packaging labels are corrupted (Chapter~\ref{ch:method}).
   \item A pilot comparison of RoBERTa and DeBERTa-v3 on a simplified version of the task (Chapter~\ref{ch:method}).
 \end{itemize}
@@ -43,7 +45,7 @@ ensemble of BERT-family models that included RoBERTa-large and
 DeBERTa-v3-large and was trained with focal loss \parencite{le2025anastasia}.
 These systems address other tasks (role classification, political-question
 clarity, food-hazard classification), so they show that each ingredient
-exists separately rather than testing the combination we study. The claim we make is narrower: to the best of our knowledge, from a limited search (Chapter~\ref{ch:lit}), no earlier study compares RoBERTa, DeBERTa-v3 and a gated hybrid under cross-entropy and focal loss for multi-label e-commerce ABSA with attention to rare aspects. The class-dependent weighting rule that we use with focal loss is our own proposal, not a published formula, and it will be tested against standard alternatives.
+exists separately rather than testing the combination we study. The claim we make is narrower: to the best of our knowledge, from a limited search (Chapter~\ref{ch:lit}), no earlier study compares RoBERTa, DeBERTa-v3 and a gated hybrid under cross-entropy and focal loss for multi-label e-commerce ABSA with attention to rare aspects.
 
 \section{Scope of this Report}
 
@@ -55,4 +57,4 @@ The following are planned for Semester VIII and have \emph{not} been done: aspec
 
 \section{Organisation of the Report}
 
-Chapter~\ref{ch:problem} states the motivation and the problem and gives the objectives, research questions and hypotheses. Chapter~\ref{ch:prelim} sets out the notation. Chapter~\ref{ch:lit} reviews the literature and states the research gap. Chapter~\ref{ch:method} describes the dataset, tools and code, reports the pilot results and discusses limitations and ethics. Chapter~\ref{ch:conclusion} concludes and presents the plan for Semester VIII. The references and the appendix follow.
+Chapter~\ref{ch:problem} states the motivation and the problem and gives the objectives, research questions and hypothesis. Chapter~\ref{ch:prelim} sets out the notation. Chapter~\ref{ch:lit} reviews the literature and states the research gap. Chapter~\ref{ch:method} describes the dataset, tools and code, reports the pilot results and discusses limitations and ethics. Chapter~\ref{ch:conclusion} concludes and presents the plan for Semester VIII. The references and the appendix follow.
